@@ -149,7 +149,7 @@ public sealed class CoveragePassTests
     }
 
     [Fact]
-    public async Task FileOperationsService_ReorderByExtensionAsync_WhenFileAlreadyInTargetFolder_RenamesIt()
+    public async Task FileOperationsService_ReorderByExtensionAsync_WhenFileAlreadyInTargetFolder_SkipsIt()
     {
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
         var targetDirectory = Path.Combine(sourceDirectory.Path, "txt");
@@ -160,9 +160,20 @@ public sealed class CoveragePassTests
 
         var result = await service.ReorderByExtensionAsync(sourceDirectory.Path);
 
-        result.AffectedPaths.Should().ContainSingle();
-        Path.GetFileName(result.AffectedPaths[0]).Should().Be("alpha(1).txt");
-        result.SkippedPaths.Should().BeEmpty();
+        result.AffectedPaths.Should().BeEmpty();
+        result.SkippedPaths.Should().ContainSingle().Which.Should().Be(sourceFilePath);
+        File.Exists(sourceFilePath).Should().BeTrue();
+        File.Exists(Path.Combine(targetDirectory, "alpha(1).txt")).Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task FileOperationsService_ReorderByExtensionAsync_WhenSourceIsBlank_Throws()
+    {
+        var service = new FileOperationsService();
+
+        var action = async () => await service.ReorderByExtensionAsync(" ");
+
+        await action.Should().ThrowAsync<ArgumentException>();
     }
 
     [Fact]

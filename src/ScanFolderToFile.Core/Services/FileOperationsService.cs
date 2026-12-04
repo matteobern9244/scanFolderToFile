@@ -86,14 +86,15 @@ public sealed class FileOperationsService : IFileOperationsService
 
             var extensionName = GetExtensionFolderName(filePath);
             var targetDirectory = Path.Combine(sourceFolder, extensionName);
-            Directory.CreateDirectory(targetDirectory);
-
-            var targetPath = EnsureUniquePath(Path.Combine(targetDirectory, Path.GetFileName(filePath)));
-            if (PathsMatch(filePath, targetPath))
+            var unsuffixedTargetPath = Path.Combine(targetDirectory, Path.GetFileName(filePath));
+            if (PathsMatch(filePath, unsuffixedTargetPath))
             {
                 skippedPaths.Add(filePath);
                 continue;
             }
+
+            Directory.CreateDirectory(targetDirectory);
+            var targetPath = EnsureUniquePath(unsuffixedTargetPath);
 
             File.Move(filePath, targetPath);
             affectedPaths.Add(targetPath);

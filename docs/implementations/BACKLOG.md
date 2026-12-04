@@ -58,14 +58,6 @@ Nothing pending.
 - **Doc**: [plan.md](features/latest-versions-upgrade/plan.md)
 - **Summary**: The repo pins SDK 10.0.103 and packages from late 2025; move to the latest versions, one bump per slice, each with regenerated `packages.lock.json` and a green build/test.
 
-## BKLG-005 — "Reorder by extension" renames files that are already sorted
-- **Status**: open — decided 2026-11-12: legacy parity, an already-sorted file stays in place and is reported as skipped
-- **Priority**: medium
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: —
-- **Summary**: `FileOperationsService.ReorderByExtensionAsync` calls `EnsureUniquePath` before `PathsMatch`, so `src/txt/a.txt` becomes `src/txt/a(1).txt` on every run and the `SkippedPaths` branch is dead; legacy `Utils.ReorderFilesInFolderByType` leaves it in place. The test `CoveragePassTests.FileOperationsService_ReorderByExtensionAsync_WhenFileAlreadyInTargetFolder_RenamesIt` asserts the current behaviour. Fix: compare the un-suffixed target with the source first, skip on match, flip the test.
-
 ## BKLG-003 — macOS-safe file enumeration (inaccessible folders, `.DS_Store`)
 - **Status**: in-progress — fixed in the working tree 2026-11-16 (shared EnumerationOptions with IgnoreInaccessible, `.DS_Store` excluded, Core tests green); committed, not tried on a real TCC-protected folder in the app
 - **Priority**: high

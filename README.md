@@ -333,7 +333,7 @@ La UI moderna copre gia' il flusso principale del porting:
 - bundle macOS self-contained generabile e archiviato in CI
 - layout UI ripulito e riallineato tra finestre, pulsanti e testi
 
-Il porting pianificato in cinque piani e' chiuso a livello funzionale. I difetti noti e le verifiche ancora aperte (bridge AppKit, enumerazione dei file su macOS, ZIP dentro la sorgente, riordino per estensione, CI sul branch, aggiornamento a .NET 11) sono nel backlog `docs/implementations/BACKLOG.md`.
+Il porting pianificato in cinque piani e' chiuso a livello funzionale. I difetti noti e le verifiche ancora aperte (bridge AppKit, enumerazione dei file su macOS, ZIP dentro la sorgente, CI sul branch, aggiornamento a .NET 11) sono nel backlog `docs/implementations/BACKLOG.md`.
 
 ## Roadmap Di Alto Livello
 

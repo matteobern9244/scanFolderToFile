@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-005 — "Reorder by extension" renames files that are already sorted
+- **Status**: done — 2026-12-04
+- **Priority**: medium
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Flipped `CoveragePassTests.FileOperationsService_ReorderByExtensionAsync_WhenFileAlreadyInTargetFolder_RenamesIt` into `..._SkipsIt` and added a mixed-case test in `FileOperationsServiceTests` (plus blank-source guard test) reproducing the bug. Updated `FileOperationsService.ReorderByExtensionAsync` to check `PathsMatch` against the un-suffixed target path before `Directory.CreateDirectory` and `EnsureUniquePath`, skipping already-sorted files into `SkippedPaths` for legacy parity. Verified with `dotnet build`, `dotnet test` (107/107; 100% line and 100% branch coverage on `ReorderByExtensionAsync`), and `dotnet format --verify-no-changes`.
+
 ## BKLG-004 — ZIP creation when the output folder is inside the source folder
 - **Status**: done — 2026-12-04
 - **Priority**: medium

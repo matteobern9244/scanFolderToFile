@@ -69,6 +69,32 @@ public sealed class FileOperationsServiceTests
     }
 
     [Fact]
+    public async Task ReorderByExtensionAsync_SkipsAlreadySortedFile_AndRenamesCollidingFileFromSubfolder()
+    {
+        using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
+        var targetDirectory = Path.Combine(sourceDirectory.Path, "txt");
+        var nestedDirectory = Path.Combine(sourceDirectory.Path, "nested");
+        Directory.CreateDirectory(targetDirectory);
+        Directory.CreateDirectory(nestedDirectory);
+        var alreadySortedPath = Path.Combine(targetDirectory, "alpha.txt");
+        var nestedFilePath = Path.Combine(nestedDirectory, "alpha.txt");
+        await File.WriteAllTextAsync(alreadySortedPath, "already-sorted");
+        await File.WriteAllTextAsync(nestedFilePath, "from-nested");
+
+        var service = new FileOperationsService();
+
+        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path);
+
+        var renamedPath = Path.Combine(targetDirectory, "alpha(1).txt");
+        result.SkippedPaths.Should().ContainSingle().Which.Should().Be(alreadySortedPath);
+        result.AffectedPaths.Should().ContainSingle().Which.Should().Be(renamedPath);
+        File.ReadAllText(alreadySortedPath).Should().Be("already-sorted");
+        File.ReadAllText(renamedPath).Should().Be("from-nested");
+        File.Exists(nestedFilePath).Should().BeFalse();
+        Directory.Exists(nestedDirectory).Should().BeFalse();
+    }
+
+    [Fact]
     [System.Runtime.Versioning.UnsupportedOSPlatform("windows")]
     public async Task MoveAsync_SkipsInaccessibleSubfolder_AndLeavesDsStoreInSource()
     {
