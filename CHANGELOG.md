@@ -36,6 +36,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Changed
 
+- `QuestPDF` aggiornato da `2024.12.1` a `2026.9.2` con lockfile rigenerati; verificata la licenza Community in `PdfExportService` e rafforzato il test PDF per controllare header `%PDF-` e trailer `%%EOF` (BKLG-006)
 - `ScanFolderToFile.Core.Tests` migrato a xunit v3 (`xunit.v3` `3.2.2`, allineato ad `App.Tests`, con `TestContext.Current.CancellationToken` nelle chiamate annullabili), rimosso `xunit` `2.9.3` e aggiornato lo stack test (`Microsoft.NET.Test.Sdk` `18.12.0`, `xunit.runner.visualstudio` `4.0.1`, `coverlet.collector` `10.1.1`) con lockfile rigenerati; `FluentAssertions` resta a `8.2.0` in attesa di conferma sulla licenza (BKLG-006)
 - Rimosso il bridge AppKit non funzionante (`AppKitWorkflowServices.cs`) e il riferimento a `Microsoft.macOS.dll` / `Microsoft.macOS.Runtime.osx.net10.0_26.5` (34,4 MB di DLL inutilizzata nel bundle): `AvaloniaRichTextEditorService` (`EditorWindow`) e `AvaloniaPrintWorkflowService` (`PrintPreviewWindow` + `MacPrintService`) sono ora i servizi primari
 - Avalonia aggiornato da `11.3.9` a `12.1.6`: risolve il blocco del restore causato dalla vulnerabilita' nota di `Tmds.DBus.Protocol` `0.21.2` (GHSA-xrw6-gwf8-vvr9, NU1903)

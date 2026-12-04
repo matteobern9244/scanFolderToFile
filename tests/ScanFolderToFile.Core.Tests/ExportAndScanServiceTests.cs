@@ -1,3 +1,4 @@
+using System.Text;
 using FluentAssertions;
 using ScanFolderToFile.Core.Abstractions;
 using ScanFolderToFile.Core.Constants;
@@ -68,6 +69,11 @@ public sealed class ExportAndScanServiceTests
         var fileInfo = new FileInfo(outputPath);
         fileInfo.Exists.Should().BeTrue();
         fileInfo.Length.Should().BeGreaterThan(0);
+
+        var pdfBytes = await File.ReadAllBytesAsync(outputPath, TestContext.Current.CancellationToken);
+        var pdfText = Encoding.ASCII.GetString(pdfBytes);
+        pdfText.Should().StartWith("%PDF-");
+        pdfText.TrimEnd().Should().EndWith("%%EOF");
     }
 
     [Fact]

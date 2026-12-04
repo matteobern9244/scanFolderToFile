@@ -192,14 +192,14 @@
       "scanfoldertofile.core": {
         "type": "Project",
         "dependencies": {
-          "QuestPDF": "[2024.12.1, )"
+          "QuestPDF": "[2026.9.2, )"
         }
       },
       "QuestPDF": {
         "type": "CentralTransitive",
-        "requested": "[2024.12.1, )",
-        "resolved": "2024.12.1",
-        "contentHash": "uQxbQm4Cs05EME373iDq/+6LZD1CZXyueFN7GnCyuEx1iG1Jcy4uU6cnSMtxZMPWEazOZL8hk6SZXUvVHqJgCw=="
+        "requested": "[2026.9.2, )",
+        "resolved": "2026.9.2",
+        "contentHash": "Nc7nvV/CmL/lonuw1mTQbiETfU7EZoM2kZ9YRgdbC5VivVjxsMHPJ18g4t5FMx/jUGh6XpJXFfW1rFWvAYOeTg=="
       }
     },
     "net10.0/osx-arm64": {
@@ -248,9 +248,9 @@
       },
       "QuestPDF": {
         "type": "CentralTransitive",
-        "requested": "[2024.12.1, )",
-        "resolved": "2024.12.1",
-        "contentHash": "uQxbQm4Cs05EME373iDq/+6LZD1CZXyueFN7GnCyuEx1iG1Jcy4uU6cnSMtxZMPWEazOZL8hk6SZXUvVHqJgCw=="
+        "requested": "[2026.9.2, )",
+        "resolved": "2026.9.2",
+        "contentHash": "Nc7nvV/CmL/lonuw1mTQbiETfU7EZoM2kZ9YRgdbC5VivVjxsMHPJ18g4t5FMx/jUGh6XpJXFfW1rFWvAYOeTg=="
       }
     },
     "net10.0/osx-x64": {
@@ -299,9 +299,9 @@
       },
       "QuestPDF": {
         "type": "CentralTransitive",
-        "requested": "[2024.12.1, )",
-        "resolved": "2024.12.1",
-        "contentHash": "uQxbQm4Cs05EME373iDq/+6LZD1CZXyueFN7GnCyuEx1iG1Jcy4uU6cnSMtxZMPWEazOZL8hk6SZXUvVHqJgCw=="
+        "requested": "[2026.9.2, )",
+        "resolved": "2026.9.2",
+        "contentHash": "Nc7nvV/CmL/lonuw1mTQbiETfU7EZoM2kZ9YRgdbC5VivVjxsMHPJ18g4t5FMx/jUGh6XpJXFfW1rFWvAYOeTg=="
       }
     }
   }
