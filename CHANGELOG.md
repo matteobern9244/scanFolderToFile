@@ -35,6 +35,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Changed
 
+- Rimosso il bridge AppKit non funzionante (`AppKitWorkflowServices.cs`) e il riferimento a `Microsoft.macOS.dll` / `Microsoft.macOS.Runtime.osx.net10.0_26.5` (34,4 MB di DLL inutilizzata nel bundle): `AvaloniaRichTextEditorService` (`EditorWindow`) e `AvaloniaPrintWorkflowService` (`PrintPreviewWindow` + `MacPrintService`) sono ora i servizi primari
 - Avalonia aggiornato da `11.3.9` a `12.1.6`: risolve il blocco del restore causato dalla vulnerabilita' nota di `Tmds.DBus.Protocol` `0.21.2` (GHSA-xrw6-gwf8-vvr9, NU1903)
 - `ScanFolderToFile.App.Tests` migrato a xunit v3 (`xunit.v3` `3.2.2`, richiesto da `Avalonia.Headless.XUnit` 12) con `TestContext.Current.CancellationToken` nelle chiamate annullabili
 - Il riferimento a `Microsoft.macOS.dll` non punta piu' a una cartella locale `.dotnet/packs` a versione fissa: il pacchetto `Microsoft.macOS.Runtime.osx.net10.0_26.5` `26.5.10318` viene scaricato dal restore tramite `Directory.Build.props`, senza workload `macos` (verificato in locale; esecuzione in CI ancora da fare)

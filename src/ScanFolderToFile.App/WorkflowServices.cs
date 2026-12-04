@@ -73,12 +73,12 @@ internal sealed class PassiveEditorWindowLauncher : IEditorWindowLauncher
     }
 }
 
-internal sealed class FallbackRichTextEditorService : IRichTextEditorService
+internal sealed class AvaloniaRichTextEditorService : IRichTextEditorService
 {
     private readonly IExternalLauncher _externalLauncher;
     private readonly IPrintService _printService;
 
-    public FallbackRichTextEditorService(IExternalLauncher externalLauncher, IPrintService printService)
+    public AvaloniaRichTextEditorService(IExternalLauncher externalLauncher, IPrintService printService)
     {
         _externalLauncher = externalLauncher;
         _printService = printService;
@@ -97,12 +97,12 @@ internal sealed class FallbackRichTextEditorService : IRichTextEditorService
     }
 }
 
-internal sealed class FallbackPrintWorkflowService : IPrintWorkflowService
+internal sealed class AvaloniaPrintWorkflowService : IPrintWorkflowService
 {
     private readonly IExternalLauncher _externalLauncher;
     private readonly IPrintService _printService;
 
-    public FallbackPrintWorkflowService(IExternalLauncher externalLauncher, IPrintService printService)
+    public AvaloniaPrintWorkflowService(IExternalLauncher externalLauncher, IPrintService printService)
     {
         _externalLauncher = externalLauncher;
         _printService = printService;

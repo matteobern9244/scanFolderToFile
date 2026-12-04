@@ -29,7 +29,6 @@
     <RootNamespace>ScanFolderToFile.App</RootNamespace>
     <AssemblyName>ScanFolderToFile</AssemblyName>
     <UseAppHost>true</UseAppHost>
-    <UseMacOSBindings>true</UseMacOSBindings>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 </Project>

@@ -73,8 +73,8 @@ La nuova base moderna include:
   - copia
   - sposta
   - riordino per estensione
-- editor interno per file testuali e preview modificabile
-- bridge nativo AppKit (`AppKitWorkflowServices.cs`) pensato per editor rich text e stampa con dialoghi macOS: oggi non si attiva e l'app usa sempre le finestre Avalonia `EditorWindow` e `PrintPreviewWindow` (da indagare, vedi backlog [[BKLG-002]])
+- editor interno Avalonia (`EditorWindow`) per file testuali e preview modificabile
+- anteprima di stampa Avalonia (`PrintPreviewWindow`) e stampa macOS tramite `MacPrintService` (`lp`)
 - menu desktop macOS con le azioni principali (`Operazioni su File`, `Filtri Scansione Cartella`, `Altro`)
 - unico script `.command` al root:
   - `start_scanfolder.command`
@@ -108,7 +108,7 @@ La nuova base moderna include:
 |   `-- ScanFolderToFile.App.Tests/
 |-- ScanFolderToFile.Modern.sln     # solution moderna
 |-- scanFolderToFile.sln            # solution legacy
-|-- Directory.Build.props           # impostazioni comuni e binding AppKit da NuGet
+|-- Directory.Build.props           # impostazioni comuni di build
 |-- Directory.Packages.props        # versioni centralizzate dei pacchetti
 |-- global.json                     # SDK .NET 10 fissata
 `-- start_scanfolder.command        # launcher e publish macOS
@@ -134,8 +134,6 @@ Se non hai .NET 10 installato globalmente, il launcher puo' usare una copia loca
 curl -sSfL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
 bash /tmp/dotnet-install.sh --version 10.0.115 --install-dir .dotnet --no-path
 ```
-
-I binding AppKit (`Microsoft.macOS.dll`) usati dal bridge nativo di editor e stampa non richiedono il workload `macos`: il restore scarica da NuGet il pacchetto `Microsoft.macOS.Runtime.osx.net10.0_26.5`, configurato in `Directory.Build.props`.
 
 ## Avvio Rapido Su macOS
 

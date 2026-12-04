@@ -66,7 +66,7 @@ public sealed partial class MainWindow : Window
         IAppPaths appPaths,
         IHistoryStore historyStore,
         IExternalLauncher externalLauncher)
-        : this(CreateNativeServices(scanService, appPaths, historyStore, externalLauncher, new FileOperationsService(), new MacPrintService()))
+        : this(CreateDefaultServices(scanService, appPaths, historyStore, externalLauncher, new FileOperationsService(), new MacPrintService(), autoOpenEditor: true))
     {
     }
 
@@ -76,7 +76,7 @@ public sealed partial class MainWindow : Window
         IHistoryStore historyStore,
         IExternalLauncher externalLauncher,
         IFileOperationsService fileOperationsService)
-        : this(CreateNativeServices(scanService, appPaths, historyStore, externalLauncher, fileOperationsService, new MacPrintService()))
+        : this(CreateDefaultServices(scanService, appPaths, historyStore, externalLauncher, fileOperationsService, new MacPrintService(), autoOpenEditor: true))
     {
     }
 
@@ -87,7 +87,7 @@ public sealed partial class MainWindow : Window
         IExternalLauncher externalLauncher,
         IFileOperationsService fileOperationsService,
         IPrintService printService)
-        : this(CreateFallbackServices(scanService, appPaths, historyStore, externalLauncher, fileOperationsService, printService))
+        : this(CreateDefaultServices(scanService, appPaths, historyStore, externalLauncher, fileOperationsService, printService, autoOpenEditor: false))
     {
     }
 
@@ -760,18 +760,20 @@ public sealed partial class MainWindow : Window
         GetRequiredControl<CheckBox>(controlName).Content = value;
     }
 
-    private static DefaultAppServices CreateNativeServices(
+    private static DefaultAppServices CreateDefaultServices(
         IScanService scanService,
         IAppPaths appPaths,
         IHistoryStore historyStore,
         IExternalLauncher externalLauncher,
         IFileOperationsService fileOperationsService,
-        IPrintService printService)
+        IPrintService printService,
+        bool autoOpenEditor)
     {
-        var fallbackPrintWorkflowService = new FallbackPrintWorkflowService(externalLauncher, printService);
-        var printWorkflowService = new AppKitPrintWorkflowService(printService, fallbackPrintWorkflowService);
-        var fallbackRichTextEditorService = new FallbackRichTextEditorService(externalLauncher, printService);
-        var richTextEditorService = new AppKitRichTextEditorService(printWorkflowService, fallbackRichTextEditorService);
+        var printWorkflowService = new AvaloniaPrintWorkflowService(externalLauncher, printService);
+        var richTextEditorService = new AvaloniaRichTextEditorService(externalLauncher, printService);
+        IEditorWindowLauncher editorWindowLauncher = autoOpenEditor
+            ? new DefaultEditorWindowLauncher(richTextEditorService)
+            : new PassiveEditorWindowLauncher();
         return new DefaultAppServices(
             scanService,
             appPaths,
@@ -781,29 +783,7 @@ public sealed partial class MainWindow : Window
             printService,
             richTextEditorService,
             printWorkflowService,
-            new DefaultEditorWindowLauncher(richTextEditorService));
-    }
-
-    private static DefaultAppServices CreateFallbackServices(
-        IScanService scanService,
-        IAppPaths appPaths,
-        IHistoryStore historyStore,
-        IExternalLauncher externalLauncher,
-        IFileOperationsService fileOperationsService,
-        IPrintService printService)
-    {
-        var printWorkflowService = new FallbackPrintWorkflowService(externalLauncher, printService);
-        var richTextEditorService = new FallbackRichTextEditorService(externalLauncher, printService);
-        return new DefaultAppServices(
-            scanService,
-            appPaths,
-            historyStore,
-            externalLauncher,
-            fileOperationsService,
-            printService,
-            richTextEditorService,
-            printWorkflowService,
-            new PassiveEditorWindowLauncher());
+            editorWindowLauncher);
     }
 
     private sealed record OutputFormatChoice(OutputFormat Value, string Label)

@@ -82,14 +82,6 @@ Nothing pending.
 - **Doc**: —
 - **Summary**: `FileCollector` and `FileOperationsService.EnumerateSourceFiles` use `Directory.EnumerateFiles(..., SearchOption.AllDirectories)`, so one folder protected by macOS privacy (TCC) aborts the whole scan, and `.DS_Store` is collected/moved while only `desktop.ini` is excluded. Fix: shared `EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true }`, exclude `.DS_Store` via `AppStrings.Filters`, tests in `Core.Tests`.
 
-## BKLG-002 — Verify the native AppKit bridge actually runs
-- **Status**: open — confirmed 2026-11-12 in the published bundle: menu Altro › Editor interno opens the Avalonia `EditorWindow` (accessibility root `WindowChrome`), not the native AppKit editor, so the native path fails and the bare `catch` hides why; next: surface the exception, then choose `net10.0-macos` or drop the bridge
-- **Priority**: high
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: —
-- **Summary**: `AppKitWorkflowServices.cs` uses `AppKit`/`Foundation` from a bare `Microsoft.macOS.dll` in a plain `net10.0` Avalonia app, with no native Xamarin runtime initialisation; every call is wrapped in a bare `catch` that silently falls back (and also swallows cancellation). Likely the native editor/print never run. Check in the launched app; then either move to a supported setup or drop the bridge, and narrow the `catch` with logging.
-
 ## BKLG-001 — Reproducible toolchain: .NET SDK, macOS pack and modern CI
 - **Status**: in-progress — P1–P3 done locally: SDK in `./.dotnet`, locked restore re-downloads the macOS pack from an empty cache, `./start_scanfolder.command --publish` green; P4 parked: CI switched off by the user on 2026-11-12 (legacy workflow disabled on GitHub, `modern-ci.yml` manual only), so the remote check waits for a manual run
 - **Priority**: high

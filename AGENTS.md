@@ -92,9 +92,6 @@ This is a required repository policy for all work on the macOS port and the mode
 - `global.json` pins SDK `10.0.103` (`rollForward: latestPatch`).
 - `start_scanfolder.command` looks for `dotnet` in this order: `~/.dotnet/dotnet`,
   `./.dotnet/dotnet` (git-ignored local SDK), then `PATH`.
-- `ScanFolderToFile.App` and `ScanFolderToFile.App.Tests` set `UseMacOSBindings=true`; `Directory.Build.props`
-  then downloads the `Microsoft.macOS.Runtime.osx.net10.0_*` NuGet package at restore and references its
-  `Microsoft.macOS.dll` (no `macos` workload needed). Change its version only there.
 - `ScanFolderToFile.App.Tests` runs on xunit v3; `ScanFolderToFile.Core.Tests` is still on xunit 2.
 - If `dotnet` is missing, say so and stop instead of guessing a workaround.
 

@@ -12,10 +12,8 @@ internal static class AppServiceFactory
         var externalLauncher = new MacExternalLauncher();
         var fileOperationsService = new FileOperationsService();
         var printService = new MacPrintService();
-        var fallbackPrintWorkflowService = new FallbackPrintWorkflowService(externalLauncher, printService);
-        var printWorkflowService = new AppKitPrintWorkflowService(printService, fallbackPrintWorkflowService);
-        var fallbackRichTextEditorService = new FallbackRichTextEditorService(externalLauncher, printService);
-        var richTextEditorService = new AppKitRichTextEditorService(printWorkflowService, fallbackRichTextEditorService);
+        var printWorkflowService = new AvaloniaPrintWorkflowService(externalLauncher, printService);
+        var richTextEditorService = new AvaloniaRichTextEditorService(externalLauncher, printService);
         var editorWindowLauncher = new DefaultEditorWindowLauncher(richTextEditorService);
         var scanService = new ScanService(
             appPaths,
