@@ -36,6 +36,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Changed
 
+- Toolchain moderna aggiornata a `.NET 11 SDK` (`11.0.100` in `global.json` con `rollForward: latestPatch`) e TFM `net11.0` nei quattro `.csproj` moderni, `AppBuild.DotnetChannel` (`11.0.x`), `start_scanfolder.command` e workflow moderni (`modern-ci.yml`, `modern-manual.yml`, mantenendo i trigger automatici disattivati), con `packages.lock.json` rigenerati e bundle `dist/ScanFolderToFile.app` validato su `net11.0` (chiusura P2, P7 e `BKLG-006`)
 - `FluentAssertions` `8.2.0` sostituito con `AwesomeAssertions` `9.6.0` (licenza Apache-2.0) in `Directory.Packages.props`, nei progetti `ScanFolderToFile.Core.Tests` e `ScanFolderToFile.App.Tests` e negli `using` della suite moderna, con lockfile rigenerati (chiusura P3 di BKLG-006)
 - `QuestPDF` aggiornato da `2024.12.1` a `2026.9.2` con lockfile rigenerati; verificata la licenza Community in `PdfExportService` e rafforzato il test PDF per controllare header `%PDF-` e trailer `%%EOF` (BKLG-006)
 - `ScanFolderToFile.Core.Tests` migrato a xunit v3 (`xunit.v3` `3.2.2`, allineato ad `App.Tests`, con `TestContext.Current.CancellationToken` nelle chiamate annullabili), rimosso `xunit` `2.9.3` e aggiornato lo stack test (`Microsoft.NET.Test.Sdk` `18.12.0`, `xunit.runner.visualstudio` `4.0.1`, `coverlet.collector` `10.1.1`) con lockfile rigenerati; `FluentAssertions` resta a `8.2.0` in attesa di conferma sulla licenza (BKLG-006)

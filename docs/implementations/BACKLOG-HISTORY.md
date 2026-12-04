@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-006 — Upgrade toolchain and packages to the latest available versions
+- **Status**: done — 2026-12-04
+- **Priority**: medium
+- **Added**: 2026-11-12
+- **Doc**: [plan.md](features/latest-versions-upgrade/plan.md)
+- **Resolution**: Upgraded the modern track to the latest major versions across incremental slices: Avalonia `12.1.6` (with `MacDockIconService` and `.icns` bundle icon), full test stack (`xunit.v3` `3.2.2` across both test projects, `Microsoft.NET.Test.Sdk` `18.12.0`, `xunit.runner.visualstudio` `4.0.1`, `coverlet.collector` `10.1.1`, `AwesomeAssertions` `9.6.0` replacing `FluentAssertions` `8.2.0`), `QuestPDF` `2026.9.2`, and `.NET 11 SDK` (`11.0.100` in `./.dotnet` and `global.json` with `rollForward: latestPatch`) with `net11.0` TFM in all four modern `.csproj` files, `AppBuild.DotnetChannel = "11.0.x"`, `start_scanfolder.command`, `.github/workflows/modern-ci.yml`, and `.github/workflows/modern-manual.yml` (automatic triggers kept disabled; `Microsoft.macOS` runtime pack previously removed in `BKLG-002`). Regenerated all `packages.lock.json` files and updated `README.md`, `CHANGELOG.md`, and `AGENTS.md`. Final verification on `net11.0`: locked restore, Release build (0 warnings, 0 errors), 121/121 tests (Core 68/68, App 53/53) with Cobertura coverage, `dotnet format --verify-no-changes` clean, and `./start_scanfolder.command --publish` producing `dist/ScanFolderToFile.app`.
+
 ## BKLG-010 — Dark theme by default, with a switch to the light theme
 - **Status**: done — 2026-12-04
 - **Priority**: medium

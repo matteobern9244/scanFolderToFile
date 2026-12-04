@@ -3,7 +3,7 @@
 ScanFolderToFile e' un repository in transizione:
 
 - contiene l'applicazione storica WinForms per Windows basata su .NET Framework 4.8
-- contiene la nuova base moderna per il porting macOS, basata su .NET 10 e Avalonia 12
+- contiene la nuova base moderna per il porting macOS, basata su .NET 11 e Avalonia 12
 
 L'obiettivo finale e' mantenere la parita' funzionale tra Windows e macOS. I cinque step del porting sono implementati: core cross-platform, UI macOS completa del flusso principale, utility operative, editor interno, stampa/anteprima, packaging `.app` self-contained, test, quality gates e CI/CD separata dalla pipeline legacy.
 
@@ -111,7 +111,7 @@ La nuova base moderna include:
 |-- scanFolderToFile.sln            # solution legacy
 |-- Directory.Build.props           # impostazioni comuni di build
 |-- Directory.Packages.props        # versioni centralizzate dei pacchetti
-|-- global.json                     # SDK .NET 10 fissata
+|-- global.json                     # SDK .NET 11 fissata
 `-- start_scanfolder.command        # launcher e publish macOS
 ```
 
@@ -120,20 +120,20 @@ La nuova base moderna include:
 Per lavorare sulla base moderna servono:
 
 - macOS (target primario del porting attuale)
-- .NET SDK 10.0.1xx
+- .NET SDK 11.0.1xx
 - accesso a una shell bash o zsh
 
 Il repository include `global.json`, quindi la versione attesa della SDK e':
 
-- `10.0.103`
+- `11.0.100`
 
-con `rollForward: latestPatch`, quindi va bene qualunque SDK della serie `10.0.1xx` (verificato con `10.0.115`).
+con `rollForward: latestPatch`, quindi va bene qualunque SDK della serie `11.0.1xx` (verificato con `11.0.100`).
 
-Se non hai .NET 10 installato globalmente, il launcher puo' usare una copia locale in `.dotnet/dotnet` (esclusa da git). Per crearla senza privilegi di amministratore:
+Se non hai .NET 11 installato globalmente, il launcher puo' usare una copia locale in `.dotnet/dotnet` (esclusa da git). Per crearla senza privilegi di amministratore:
 
 ```bash
 curl -sSfL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
-bash /tmp/dotnet-install.sh --version 10.0.115 --install-dir .dotnet --no-path
+bash /tmp/dotnet-install.sh --channel 11.0 --install-dir .dotnet --no-path
 ```
 
 ## Avvio Rapido Su macOS

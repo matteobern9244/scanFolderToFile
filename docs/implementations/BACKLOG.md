@@ -34,14 +34,6 @@ Nothing pending.
 - **Doc**: —
 - **Summary**: Avalonia 11.3.9 pulls `Tmds.DBus.Protocol` 0.21.2 (advisory GHSA-xrw6-gwf8-vvr9, high); with `TreatWarningsAsErrors` the restore of `ScanFolderToFile.App` and `App.Tests` fails, so the App cannot build here or in CI. Avalonia 11.3.23 depends on 0.21.3, Avalonia 12.1.6 on 0.94.1: bump Avalonia (patch now, or straight to 12 in [[BKLG-006]]), regenerate the `packages.lock.json` files, confirm the warning is gone.
 
-## BKLG-006 — Upgrade toolchain and packages to the latest available versions
-- **Status**: in-progress — Avalonia 12.1.6 (P4), full test stack (P3: xunit v3 `3.2.2`, `Microsoft.NET.Test.Sdk` `18.12.0`, `xunit.runner.visualstudio` `4.0.1`, `coverlet.collector` `10.1.1`, `AwesomeAssertions` `9.6.0`), and QuestPDF `2026.9.2` (P5) done and verified (2026-12-04); next: .NET 11 SDK + `net11.0` TFM (P2)
-- **Priority**: medium
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: [plan.md](features/latest-versions-upgrade/plan.md)
-- **Summary**: The repo pins SDK 10.0.103 and packages from late 2025; move to the latest versions, one bump per slice, each with regenerated `packages.lock.json` and a green build/test.
-
 ## BKLG-003 — macOS-safe file enumeration (inaccessible folders, `.DS_Store`)
 - **Status**: in-progress — fixed in the working tree 2026-11-16 (shared EnumerationOptions with IgnoreInaccessible, `.DS_Store` excluded, Core tests green); committed, not tried on a real TCC-protected folder in the app
 - **Priority**: high

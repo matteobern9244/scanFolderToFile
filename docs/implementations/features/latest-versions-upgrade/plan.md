@@ -1,12 +1,12 @@
 # BKLG-006 — Upgrade toolchain and packages to the latest available versions
 
-## Versions (checked 2026-11-12 on the .NET release index and nuget.org)
+## Versions (updated 2026-12-04 on the .NET release index and nuget.org)
 
 | Component | Pinned now | Latest in current major | Latest overall |
 |---|---|---|---|
-| .NET SDK | 10.0.103 (`latestPatch` → 10.0.1xx) | 10.0.404 (LTS, support to 2028-11-14) | 11.0.100 (STS, GA 2026-11-10, support to 2028-11-14) |
-| Microsoft.macOS runtime pack (net10.0) | 26.2.10197 | 26.2.10233 | 26.5.10318 (net10.0_26.5); net11 pack not checked |
-| Avalonia (+ Desktop, Fluent, Headless) | 11.3.9 | 11.3.23 | 12.1.6 |
+| .NET SDK | 11.0.100 (`latestPatch` → 11.0.1xx) | 11.0.100 (STS, GA 2026-11-10, support to 2028-11-14) | 11.0.100 (STS, GA 2026-11-10, support to 2028-11-14) |
+| Microsoft.macOS runtime pack | — (removed in [[BKLG-002]]) | — | — |
+| Avalonia (+ Desktop, Fluent, Headless) | 12.1.6 | 12.1.6 | 12.1.6 |
 | QuestPDF | 2026.9.2 | — (calendar versions) | 2026.9.2 |
 | xunit | — (removed) | — | xunit.v3 3.2.2 (aligned across App.Tests and Core.Tests; Avalonia.Headless.XUnit 12.1.6 is built on 3.2.2, 4.x not used) |
 | xunit.runner.visualstudio | 4.0.1 | 4.0.1 | 4.0.1 |
@@ -30,12 +30,12 @@ Re-check the numbers when a slice starts: they move.
 | | state |
 |---|---|
 | **P1** decide the scope: current majors only, or .NET 11 + Avalonia 12 + xunit v3 | ✅ — 2026-11-12, the user chose the latest majors: .NET 11, Avalonia 12, xunit v3 |
-| **P2** SDK + `global.json` (+ TFM if .NET 11) | 📋 not started |
+| **P2** SDK + `global.json` (+ TFM if .NET 11) | ✅ — 2026-12-04: .NET SDK `11.0.100` in `./.dotnet`, `global.json` pinned to `11.0.100` (`rollForward: latestPatch`), TFM `net11.0` in all four modern `.csproj` files, `AppBuild.DotnetChannel = "11.0.x"`, `start_scanfolder.command` (`FRAMEWORK="net11.0"`), `.github/workflows/modern-ci.yml` and `.github/workflows/modern-manual.yml` (`-f net11.0` and `bin/.../net11.0/**`, automatic triggers kept disabled); `packages.lock.json` regenerated; verified: locked restore, Release build 0 warnings/0 errors, 121/121 tests (Core 68/68, App 53/53) with Cobertura coverage, `dotnet format --verify-no-changes` clean, `./start_scanfolder.command --publish` built `dist/ScanFolderToFile.app` on `net11.0` |
 | **P3** test stack: Test.Sdk, runner, coverlet, AwesomeAssertions (xunit v3 if Avalonia 12) | ✅ — 2026-12-04: `Core.Tests` migrated to `xunit.v3` 3.2.2 (aligned with `App.Tests` / `Avalonia.Headless.XUnit` 12.1.6), `xunit` 2.9.3 removed, `Microsoft.NET.Test.Sdk` 18.12.0, `xunit.runner.visualstudio` 4.0.1, `coverlet.collector` 10.1.1, and `FluentAssertions` 8.2.0 replaced with `AwesomeAssertions` 9.6.0 (Apache-2.0) in `Directory.Packages.props`, both test `.csproj` files, and all 15 test files; verified: locked restore, build 0 warnings/0 errors, 121/121 tests (Core 68/68, App 53/53) with Cobertura coverage, `dotnet format --verify-no-changes` clean |
 | **P4** Avalonia | ✅ — 12.1.6; build clean, App tests green; checked by screenshot (layout defects in [[BKLG-008]]); regression found and fixed: Avalonia 12 no longer sets the Dock icon from `Window.Icon`, now set at startup by `MacDockIconService`, and the bundle gets an `.icns` |
 | **P5** QuestPDF (check the exporter output and the Community licence setting) | ✅ — 2026-12-04: `QuestPDF` bumped `2024.12.1` → `2026.9.2` (latest stable on NuGet); `packages.lock.json` regenerated; `PdfExportService` verified (`QuestPDF.Settings.License = LicenseType.Community`, API compatible, test strengthened to check `%PDF-` header and `%%EOF` trailer); verified: locked restore, build 0 warnings/0 errors, 121/121 tests (Core 68/68, App 53/53) with Cobertura coverage, `dotnet format --verify-no-changes` clean |
-| **P6** macOS runtime pack | ✅ — `Microsoft.macOS.Runtime.osx.net10.0_26.5` 26.5.10318 (latest for net10.0), see [[BKLG-001]] P3 |
-| **P7** `README.md`, `CHANGELOG.md`, `CLAUDE.md` | ⏳ — updated for Avalonia 12 / macOS pack slice, `Core.Tests` xunit v3 / test stack slice, QuestPDF `2026.9.2` slice, and `AwesomeAssertions` `9.6.0` slice; to close with P2 |
+| **P6** macOS runtime pack | ✅ — `Microsoft.macOS.Runtime.osx.net10.0_26.5` 26.5.10318 (see [[BKLG-001]] P3; later removed in [[BKLG-002]]) |
+| **P7** `README.md`, `CHANGELOG.md`, `CLAUDE.md` | ✅ — 2026-12-04: `README.md`, `CHANGELOG.md`, `AGENTS.md` (`CLAUDE.md` imports `AGENTS.md`), `BACKLOG.md` and `BACKLOG-HISTORY.md` updated for `.NET 11` / `net11.0` and `BKLG-006` closure |
 
 ## Fase P5 — QuestPDF: decisioni
 

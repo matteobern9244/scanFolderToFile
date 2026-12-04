@@ -48,7 +48,7 @@ jobs:
         run: dotnet test ScanFolderToFile.Modern.sln -c Release --no-build --nologo -v minimal --logger "trx;LogFileName=test-results.trx" --results-directory "artifacts/test-results" --collect:"XPlat Code Coverage;Format=cobertura"
 
       - name: Publish Self-Contained macOS App
-        run: dotnet publish src/ScanFolderToFile.App/ScanFolderToFile.App.csproj -f net10.0 -c Release -r osx-arm64 --self-contained true -p:UseAppHost=true --no-restore --nologo -v minimal -o artifacts/publish/osx-arm64
+        run: dotnet publish src/ScanFolderToFile.App/ScanFolderToFile.App.csproj -f net11.0 -c Release -r osx-arm64 --self-contained true -p:UseAppHost=true --no-restore --nologo -v minimal -o artifacts/publish/osx-arm64
 
       - name: Create macOS Bundle
         run: bash scripts/create_macos_bundle.sh artifacts/publish/osx-arm64 dist/ScanFolderToFile.app
@@ -100,7 +100,7 @@ jobs:
             artifacts/coverage/**
             artifacts/publish/**
             dist/ScanFolderToFile.app/**
-            src/ScanFolderToFile.App/bin/Release/net10.0/**
+            src/ScanFolderToFile.App/bin/Release/net11.0/**
             scripts/create_macos_bundle.sh
             start_scanfolder.command
           if-no-files-found: warn
