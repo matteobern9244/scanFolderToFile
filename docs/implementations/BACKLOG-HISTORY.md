@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-004 — ZIP creation when the output folder is inside the source folder
+- **Status**: done — 2026-12-04
+- **Priority**: medium
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Reproduced with failing Core tests (`IOException`: `CONTENUTO.zip` in use by another process) when the ZIP folder is inside the source folder (`<source>/CONTENT/ZipFiles`) or coincides with it. Updated `ZipArchiveService.CreateZipAsync` to build the archive via `ZipArchive` and `SourceFileEnumeration.EnumerateFiles` in a temporary file under `Path.GetTempPath()`, excluding the output file and (when strictly inside the source) the entire ZIP folder, then moving it to the destination with overwrite and cleaning up the temp file in `finally`. Verified with `dotnet build`, `dotnet test` (105/105; 100% line and 100% branch coverage on `ZipArchiveService`), and `dotnet format --verify-no-changes`.
+
 ## BKLG-002 — Verify the native AppKit bridge actually runs
 - **Status**: done — 2026-12-04
 - **Priority**: high

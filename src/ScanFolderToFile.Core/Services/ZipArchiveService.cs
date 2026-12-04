@@ -10,15 +10,56 @@ public sealed class ZipArchiveService : IArchiveService
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        Directory.CreateDirectory(zipFolder);
+        var fullSourceFolder = NormalizeDirectoryPath(sourceFolder);
+        var fullZipFolder = NormalizeDirectoryPath(zipFolder);
         var outputPath = Path.Combine(zipFolder, AppStrings.Files.OutputZipFileName);
+        var fullOutputPath = Path.GetFullPath(outputPath);
+        var zipFolderPrefix = fullZipFolder + Path.DirectorySeparatorChar;
+        var excludeZipFolder = fullZipFolder.StartsWith(fullSourceFolder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+        var tempZipPath = Path.Combine(
+            Path.GetTempPath(),
+            string.Concat(Guid.NewGuid().ToString(), Path.GetExtension(AppStrings.Files.OutputZipFileName)));
 
-        if (File.Exists(outputPath))
+        try
         {
-            File.Delete(outputPath);
-        }
+            using (var archive = ZipFile.Open(tempZipPath, ZipArchiveMode.Create))
+            {
+                foreach (var filePath in SourceFileEnumeration.EnumerateFiles(fullSourceFolder))
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
 
-        ZipFile.CreateFromDirectory(sourceFolder, outputPath, CompressionLevel.SmallestSize, false);
-        return Task.FromResult(outputPath);
+                    var fullFilePath = Path.GetFullPath(filePath);
+                    if (ShouldExcludeFile(fullFilePath, fullOutputPath, zipFolderPrefix, excludeZipFolder))
+                    {
+                        continue;
+                    }
+
+                    var entryName = Path.GetRelativePath(fullSourceFolder, fullFilePath).Replace('\\', '/');
+                    archive.CreateEntryFromFile(fullFilePath, entryName, CompressionLevel.SmallestSize);
+                }
+            }
+
+            Directory.CreateDirectory(zipFolder);
+            File.Move(tempZipPath, outputPath, overwrite: true);
+            return Task.FromResult(outputPath);
+        }
+        finally
+        {
+            if (File.Exists(tempZipPath))
+            {
+                File.Delete(tempZipPath);
+            }
+        }
+    }
+
+    private static string NormalizeDirectoryPath(string path)
+    {
+        return Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+    }
+
+    private static bool ShouldExcludeFile(string filePath, string outputPath, string zipFolderPrefix, bool excludeZipFolder)
+    {
+        return string.Equals(filePath, outputPath, StringComparison.OrdinalIgnoreCase)
+            || (excludeZipFolder && filePath.StartsWith(zipFolderPrefix, StringComparison.OrdinalIgnoreCase));
     }
 }

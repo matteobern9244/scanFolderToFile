@@ -73,6 +73,10 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 - `.gitignore` esclude ora esplicitamente i tool locali `.tools/` e i `TestResults` annidati generati dalle run di coverage
 - Scansione, copia, spostamento e riordino saltano le cartelle che macOS non permette di leggere invece di fallire, e ignorano `.DS_Store` come `desktop.ini`
 
+### Fixed
+
+- `ZipArchiveService.CreateZipAsync` scrive ora l'archivio in un file temporaneo fuori dalla cartella sorgente ed esclude il file di output (e l'intera cartella ZIP quando risiede dentro la sorgente), risolvendo l'`IOException` e l'inclusione ricorsiva quando la cartella di output si trova dentro la sorgente o coincide con essa (BKLG-004)
+
 ### Completed
 
 - Chiuso il Piano 2 del porting macOS con:
