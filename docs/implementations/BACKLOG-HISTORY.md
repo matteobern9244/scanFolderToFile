@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-007 — App restore fails: vulnerable `Tmds.DBus.Protocol` 0.21.2 (NU1903)
+- **Status**: done — 2026-12-04
+- **Priority**: high
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Resolved by upgrading Avalonia from `11.3.9` to `12.1.6` (commit `319f09a`, re-locked on `net11.0` in `46c4409`), which pins `Tmds.DBus.Protocol` `0.94.1` in `src/ScanFolderToFile.App/packages.lock.json` and `tests/ScanFolderToFile.App.Tests/packages.lock.json`. Final verification on `net11.0`: `dotnet restore --locked-mode --force ScanFolderToFile.Modern.sln` succeeds across all four modern projects with 0 warnings/errors (no NU1903), and `dotnet list ScanFolderToFile.Modern.sln package --vulnerable --include-transitive` reports zero vulnerable packages against `https://api.nuget.org/v3/index.json`. GitHub CI revalidation remains tracked separately in `BKLG-011`.
+
 ## BKLG-006 — Upgrade toolchain and packages to the latest available versions
 - **Status**: done — 2026-12-04
 - **Priority**: medium

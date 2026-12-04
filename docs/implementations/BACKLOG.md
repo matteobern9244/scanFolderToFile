@@ -26,14 +26,6 @@ Nothing pending.
 - **Doc**: —
 - **Summary**: `MainWindow.axaml` packs the action buttons into 4 and 5 equal columns of a ~540 px card, so labels read "Storico Fi", "Altre oper", "Apri cartella fi"; the 132 px browse buttons cut "Seleziona cartella..."; the 124 px label column cuts "Cartella da scansionare" (same in `UtilitiesWindow`: "Cartella di destinazi"). `FilterWindow.axaml` is fixed at 560×420 and its status line is cut in half. Fix with content-sized layouts (wrapping rows, auto label columns, `SizeToContent`) and check every window by screenshot.
 
-## BKLG-007 — App restore fails: vulnerable `Tmds.DBus.Protocol` 0.21.2 (NU1903)
-- **Status**: in-progress — fixed in the working tree 2026-11-12 by Avalonia 12.1.6 (pulls `Tmds.DBus.Protocol` 0.94.1): `./start_scanfolder.command --publish` green (locked restore, Release build, 95/95 tests, bundle); not committed, CI not run
-- **Priority**: high
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: —
-- **Summary**: Avalonia 11.3.9 pulls `Tmds.DBus.Protocol` 0.21.2 (advisory GHSA-xrw6-gwf8-vvr9, high); with `TreatWarningsAsErrors` the restore of `ScanFolderToFile.App` and `App.Tests` fails, so the App cannot build here or in CI. Avalonia 11.3.23 depends on 0.21.3, Avalonia 12.1.6 on 0.94.1: bump Avalonia (patch now, or straight to 12 in [[BKLG-006]]), regenerate the `packages.lock.json` files, confirm the warning is gone.
-
 ## BKLG-003 — macOS-safe file enumeration (inaccessible folders, `.DS_Store`)
 - **Status**: in-progress — fixed in the working tree 2026-11-16 (shared EnumerationOptions with IgnoreInaccessible, `.DS_Store` excluded, Core tests green); committed, not tried on a real TCC-protected folder in the app
 - **Priority**: high
