@@ -6,6 +6,8 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-04
+
 ### Added
 
 - Tema scuro predefinito all'avvio con switch runtime `Altro` › `Tema chiaro` nel menu nativo, palette centralizzata nei `ThemeDictionaries` (`Dark` + `Light`) in `App.axaml`, servizio `AppThemeService` fuori dal code-behind delle finestre e persistenza della scelta in `~/Documents/CONTENT/AppSettings.json` tramite `IAppPaths` e `JsonThemePreferenceStore` (fallback a `Dark` se il file manca o e' corrotto)
