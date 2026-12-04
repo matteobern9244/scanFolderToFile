@@ -1,5 +1,5 @@
 using System.IO.Compression;
-using FluentAssertions;
+using AwesomeAssertions;
 using ScanFolderToFile.Core.Constants;
 using ScanFolderToFile.Core.Services;
 using ScanFolderToFile.Core.Tests.TestSupport;

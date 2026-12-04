@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using ScanFolderToFile.Core.Constants;
 using ScanFolderToFile.Core.Tests.TestSupport;
 

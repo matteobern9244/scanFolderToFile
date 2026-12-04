@@ -36,6 +36,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Changed
 
+- `FluentAssertions` `8.2.0` sostituito con `AwesomeAssertions` `9.6.0` (licenza Apache-2.0) in `Directory.Packages.props`, nei progetti `ScanFolderToFile.Core.Tests` e `ScanFolderToFile.App.Tests` e negli `using` della suite moderna, con lockfile rigenerati (chiusura P3 di BKLG-006)
 - `QuestPDF` aggiornato da `2024.12.1` a `2026.9.2` con lockfile rigenerati; verificata la licenza Community in `PdfExportService` e rafforzato il test PDF per controllare header `%PDF-` e trailer `%%EOF` (BKLG-006)
 - `ScanFolderToFile.Core.Tests` migrato a xunit v3 (`xunit.v3` `3.2.2`, allineato ad `App.Tests`, con `TestContext.Current.CancellationToken` nelle chiamate annullabili), rimosso `xunit` `2.9.3` e aggiornato lo stack test (`Microsoft.NET.Test.Sdk` `18.12.0`, `xunit.runner.visualstudio` `4.0.1`, `coverlet.collector` `10.1.1`) con lockfile rigenerati; `FluentAssertions` resta a `8.2.0` in attesa di conferma sulla licenza (BKLG-006)
 - Rimosso il bridge AppKit non funzionante (`AppKitWorkflowServices.cs`) e il riferimento a `Microsoft.macOS.dll` / `Microsoft.macOS.Runtime.osx.net10.0_26.5` (34,4 MB di DLL inutilizzata nel bundle): `AvaloniaRichTextEditorService` (`EditorWindow`) e `AvaloniaPrintWorkflowService` (`PrintPreviewWindow` + `MacPrintService`) sono ora i servizi primari

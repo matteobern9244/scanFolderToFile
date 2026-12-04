@@ -1,6 +1,6 @@
 using Avalonia.Headless.XUnit;
 using Avalonia.Platform;
-using FluentAssertions;
+using AwesomeAssertions;
 using ScanFolderToFile.Core.Constants;
 
 namespace ScanFolderToFile.App.Tests;

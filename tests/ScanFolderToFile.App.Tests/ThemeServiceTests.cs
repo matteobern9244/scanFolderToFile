@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Avalonia.Styling;
-using FluentAssertions;
+using AwesomeAssertions;
 using ScanFolderToFile.App;
 using ScanFolderToFile.Core.Abstractions;
 using ScanFolderToFile.Core.Constants;

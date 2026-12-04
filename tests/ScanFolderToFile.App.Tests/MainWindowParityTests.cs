@@ -1,7 +1,7 @@
 using System.Reflection;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
-using FluentAssertions;
+using AwesomeAssertions;
 using ScanFolderToFile.App;
 using ScanFolderToFile.Core.Abstractions;
 using ScanFolderToFile.Core.Constants;

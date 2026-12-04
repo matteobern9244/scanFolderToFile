@@ -1,5 +1,5 @@
 using System.Text;
-using FluentAssertions;
+using AwesomeAssertions;
 using ScanFolderToFile.Core.Abstractions;
 using ScanFolderToFile.Core.Constants;
 using ScanFolderToFile.Core.Exceptions;
