@@ -36,6 +36,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Changed
 
+- Rimossa `BKLG-011` dal backlog aperto (archiviata come obsoleta in `docs/implementations/BACKLOG-HISTORY.md`): la CI/CD su GitHub resta disattivata per scelta definitiva e il backlog aperto e' ora vuoto
 - Chiusa `BKLG-001` riallineando `docs/implementations/bugs/toolchain-macos-reference/plan.md` allo stato post-`BKLG-002`/`BKLG-006` (`.NET 11 SDK` locale in `./.dotnet`, `net11.0`, rimozione definitiva di `Microsoft.macOS.dll`) e delegando la verifica CI remota (P4) a `BKLG-011` finche' la CI/CD resta disattivata
 - Completata la verifica finale di `DuplicatesWindow` e `PrintPreviewWindow` per chiudere `BKLG-008`: aggiunto `TextWrapping="Wrap"` su riepilogo ed etichetta elemento in `DuplicatesWindow.axaml` (rimossa una riga `Auto` inutilizzata nella `Grid` radice) e aggiunti i test UI headless a dimensione minima in `tests/ScanFolderToFile.App.Tests/AppUiTests.cs`
 - Toolchain moderna aggiornata a `.NET 11 SDK` (`11.0.100` in `global.json` con `rollForward: latestPatch`) e TFM `net11.0` nei quattro `.csproj` moderni, `AppBuild.DotnetChannel` (`11.0.x`), `start_scanfolder.command` e workflow moderni (`modern-ci.yml`, `modern-manual.yml`, mantenendo i trigger automatici disattivati), con `packages.lock.json` rigenerati e bundle `dist/ScanFolderToFile.app` validato su `net11.0` (chiusura P2, P7 e `BKLG-006`)

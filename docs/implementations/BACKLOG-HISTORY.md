@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-011 — Ricontrollare e rivalidare la CI/CD su GitHub
+- **Status**: obsolete — 2026-12-04
+- **Priority**: low
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Cancelled and removed from the open backlog by the user's explicit decision on 2026-12-04: GitHub CI/CD stays disabled permanently and local validation remains the only gate.
+
 ## BKLG-001 — Reproducible toolchain: .NET SDK, macOS pack and modern CI
 - **Status**: done — 2026-12-04
 - **Priority**: high
