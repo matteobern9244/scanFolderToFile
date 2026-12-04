@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
@@ -11,6 +12,8 @@ public sealed partial class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+        Name = AppStrings.Ui.WindowTitle;
+        NativeMenu.SetMenu(this, new NativeMenu());
     }
 
     public override void OnFrameworkInitializationCompleted()

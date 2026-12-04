@@ -26,14 +26,6 @@ Nothing pending.
 - **Doc**: [spec.md](features/dark-theme/spec.md)
 - **Summary**: The app must open dark and let the user switch to light. Today every window forces `RequestedThemeVariant="Light"` and `App.axaml` holds fixed light brushes: move the palette into theme dictionaries, default Dark, add a menu switch and persist the choice.
 
-## BKLG-009 — macOS app menu shows "Avalonia Application" and "About Avalonia"
-- **Status**: open — seen 2026-11-12 in the published bundle
-- **Priority**: low
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: —
-- **Summary**: The application menu reads "Avalonia Application" / "About Avalonia" / "Hide Avalonia Application" (English) although `Info.plist` names the bundle "Scan Folder To File": `App.axaml` sets no application `Name`. Set it from `AppStrings` and check the About item.
-
 ## BKLG-008 — Clipped labels and squashed text in the macOS windows
 - **Status**: in-progress — fixed in the working tree 2026-11-12 (button text wraps, main actions on a 3×3 grid, auto label/browse columns, `FilterWindow` sized to content); verified by screenshots of main, Filtri, Storico, Copia/Sposta, editor; Duplicati and Anteprima di stampa not opened (need a scan); not committed
 - **Priority**: medium

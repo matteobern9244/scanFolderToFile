@@ -75,6 +75,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Fixed
 
+- `App.Initialize` imposta ora `Application.Name` da `AppStrings.Ui.WindowTitle` ("Scan Folder To File") e registra un `NativeMenu` vuoto sull'applicazione, sostituendo "Avalonia Application" / "Hide Avalonia Application" e rimuovendo la voce predefinita "About Avalonia" dal menu applicazione macOS (BKLG-009)
 - `FileOperationsService.ReorderByExtensionAsync` confronta ora il percorso target non suffissato con la sorgente tramite `PathsMatch` prima di chiamare `EnsureUniquePath`, lasciando al loro posto i file gia' nella cartella della propria estensione e riportandoli in `SkippedPaths` in parita' con il legacy Windows (BKLG-005)
 - `ZipArchiveService.CreateZipAsync` scrive ora l'archivio in un file temporaneo fuori dalla cartella sorgente ed esclude il file di output (e l'intera cartella ZIP quando risiede dentro la sorgente), risolvendo l'`IOException` e l'inclusione ricorsiva quando la cartella di output si trova dentro la sorgente o coincide con essa (BKLG-004)
 

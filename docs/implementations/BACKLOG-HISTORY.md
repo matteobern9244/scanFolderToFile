@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-009 — macOS app menu shows "Avalonia Application" and "About Avalonia"
+- **Status**: done — 2026-12-04
+- **Priority**: low
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Set `Application.Name = AppStrings.Ui.WindowTitle` ("Scan Folder To File") and attached an empty `NativeMenu` via `NativeMenu.SetMenu(this, new NativeMenu())` in `App.Initialize` (`src/ScanFolderToFile.App/App.axaml.cs`), replacing Avalonia 12's default "Avalonia Application" / "Hide Avalonia Application" strings and suppressing the default "About Avalonia" item while preserving standard macOS application menu items. Added `App_Initialize_SetsApplicationNameAndNativeMenu` in `CoveragePassTests`. Verified with `dotnet build`, `dotnet test` (108/108), `dotnet format --verify-no-changes`, and `./start_scanfolder.command --publish` (bundle generated at `dist/ScanFolderToFile.app`; visual inspection of the macOS menu bar at runtime left to manual check).
+
 ## BKLG-005 — "Reorder by extension" renames files that are already sorted
 - **Status**: done — 2026-12-04
 - **Priority**: medium

@@ -32,6 +32,19 @@ public sealed class CoveragePassTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void App_Initialize_SetsApplicationNameAndNativeMenu()
+    {
+        var app = new App();
+
+        app.Initialize();
+
+        app.Name.Should().Be(AppStrings.Ui.WindowTitle);
+        var applicationMenu = NativeMenu.GetMenu(app);
+        applicationMenu.Should().NotBeNull();
+        applicationMenu!.Items.Should().BeEmpty();
+    }
+
+    [AvaloniaFact]
     public void App_OnFrameworkInitializationCompleted_WithoutDesktopLifetime_DoesNotThrow()
     {
         var app = new App();
