@@ -22,10 +22,11 @@ public sealed class ExportAndScanServiceTests
                 "/tmp/example.txt",
                 "/tmp/second.md"
             },
-            outputDirectory.Path);
+            outputDirectory.Path,
+            TestContext.Current.CancellationToken);
 
         File.Exists(outputPath).Should().BeTrue();
-        var lines = await File.ReadAllLinesAsync(outputPath);
+        var lines = await File.ReadAllLinesAsync(outputPath, TestContext.Current.CancellationToken);
         lines.Should().ContainInOrder("example.txt", "second.md");
     }
 
@@ -41,9 +42,10 @@ public sealed class ExportAndScanServiceTests
                 ".txt",
                 ".md"
             },
-            outputDirectory.Path);
+            outputDirectory.Path,
+            TestContext.Current.CancellationToken);
 
-        var lines = await File.ReadAllLinesAsync(outputPath);
+        var lines = await File.ReadAllLinesAsync(outputPath, TestContext.Current.CancellationToken);
         lines.Should().Contain(AppStrings.Files.OutputTitle);
         lines.Should().Contain(".txt");
         lines.Should().Contain(".md");
@@ -60,7 +62,8 @@ public sealed class ExportAndScanServiceTests
             {
                 "/tmp/example.txt"
             },
-            outputDirectory.Path);
+            outputDirectory.Path,
+            TestContext.Current.CancellationToken);
 
         var fileInfo = new FileInfo(outputPath);
         fileInfo.Exists.Should().BeTrue();
@@ -72,11 +75,14 @@ public sealed class ExportAndScanServiceTests
     {
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
         using var outputDirectory = TestEnvironment.CreateTemporaryDirectory();
-        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "zip-content");
+        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "zip-content", TestContext.Current.CancellationToken);
         var appPaths = new MacAppPaths(outputDirectory.Path);
         var zipService = new ZipArchiveService();
 
-        var zipPath = await zipService.CreateZipAsync(sourceDirectory.Path, appPaths.GetZipFolder(appPaths.GetDefaultOutputFolder()));
+        var zipPath = await zipService.CreateZipAsync(
+            sourceDirectory.Path,
+            appPaths.GetZipFolder(appPaths.GetDefaultOutputFolder()),
+            TestContext.Current.CancellationToken);
 
         File.Exists(zipPath).Should().BeTrue();
         new FileInfo(zipPath).Length.Should().BeGreaterThan(0);
@@ -88,8 +94,8 @@ public sealed class ExportAndScanServiceTests
         using var documentsDirectory = TestEnvironment.CreateTemporaryDirectory();
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
         Directory.CreateDirectory(Path.Combine(sourceDirectory.Path, "nested"));
-        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "alpha");
-        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "nested", "alpha.md"), "alpha-two");
+        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "alpha", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "nested", "alpha.md"), "alpha-two", TestContext.Current.CancellationToken);
         var appPaths = new MacAppPaths(documentsDirectory.Path);
         var outputDirectory = appPaths.GetDefaultOutputFolder();
         var service = CreateScanService(appPaths, new FixedClock(new DateTime(2024, 2, 1, 9, 30, 0, DateTimeKind.Local)));
@@ -101,7 +107,7 @@ public sealed class ExportAndScanServiceTests
             OutputFormat = OutputFormat.Txt,
             CreateZip = true,
             CollectDuplicates = true
-        });
+        }, TestContext.Current.CancellationToken);
 
         result.CollectedItems.Should().BeEmpty();
         result.GeneratedFilePath.Should().BeNull();
@@ -110,7 +116,7 @@ public sealed class ExportAndScanServiceTests
         File.Exists(result.GeneratedZipPath!).Should().BeTrue();
 
         var historyStore = new JsonHistoryStore();
-        var historyEntries = await historyStore.ReadAsync(appPaths.GetHistoryFilePath(outputDirectory));
+        var historyEntries = await historyStore.ReadAsync(appPaths.GetHistoryFilePath(outputDirectory), TestContext.Current.CancellationToken);
         historyEntries.Should().ContainSingle();
     }
 
@@ -119,7 +125,7 @@ public sealed class ExportAndScanServiceTests
     {
         using var documentsDirectory = TestEnvironment.CreateTemporaryDirectory();
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
-        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "alpha");
+        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "alpha", TestContext.Current.CancellationToken);
         var appPaths = new MacAppPaths(documentsDirectory.Path);
         var service = new ScanService(
             appPaths,
@@ -138,7 +144,7 @@ public sealed class ExportAndScanServiceTests
             SourceFolder = sourceDirectory.Path,
             OutputFolder = appPaths.GetDefaultOutputFolder(),
             OutputFormat = OutputFormat.Pdf
-        });
+        }, TestContext.Current.CancellationToken);
 
         await action.Should().ThrowAsync<OutputGenerationException>();
     }

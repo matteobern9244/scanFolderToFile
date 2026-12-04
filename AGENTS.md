@@ -92,7 +92,7 @@ This is a required repository policy for all work on the macOS port and the mode
 - `global.json` pins SDK `10.0.103` (`rollForward: latestPatch`).
 - `start_scanfolder.command` looks for `dotnet` in this order: `~/.dotnet/dotnet`,
   `./.dotnet/dotnet` (git-ignored local SDK), then `PATH`.
-- `ScanFolderToFile.App.Tests` runs on xunit v3; `ScanFolderToFile.Core.Tests` is still on xunit 2.
+- Both `ScanFolderToFile.Core.Tests` and `ScanFolderToFile.App.Tests` run on xunit v3.
 - If `dotnet` is missing, say so and stop instead of guessing a workaround.
 
 ## Validation

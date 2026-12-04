@@ -232,7 +232,7 @@ La policy e' formalizzata anche in:
 
 ## Test
 
-La suite moderna usa xunit v3 per `ScanFolderToFile.App.Tests` (richiesto da `Avalonia.Headless.XUnit` 12) e xunit 2 per `ScanFolderToFile.Core.Tests`, entrambi con FluentAssertions.
+La suite moderna usa xunit v3 (`xunit.v3`) sia per `ScanFolderToFile.Core.Tests` sia per `ScanFolderToFile.App.Tests`, entrambi con FluentAssertions.
 
 La suite moderna contiene:
 

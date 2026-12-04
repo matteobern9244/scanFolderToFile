@@ -15,11 +15,11 @@ public sealed class FileOperationsServiceTests
         var nestedDirectory = Path.Combine(sourceDirectory.Path, "nested");
         Directory.CreateDirectory(nestedDirectory);
         var sourceFilePath = Path.Combine(nestedDirectory, "alpha.txt");
-        await File.WriteAllTextAsync(sourceFilePath, "alpha");
+        await File.WriteAllTextAsync(sourceFilePath, "alpha", TestContext.Current.CancellationToken);
 
         var service = new FileOperationsService();
 
-        var result = await service.CopyAsync(sourceDirectory.Path, destinationDirectory.Path);
+        var result = await service.CopyAsync(sourceDirectory.Path, destinationDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().ContainSingle();
         var copiedPath = Path.Combine(destinationDirectory.Path, "nested", "alpha.txt");
@@ -35,11 +35,11 @@ public sealed class FileOperationsServiceTests
         var nestedDirectory = Path.Combine(sourceDirectory.Path, "nested");
         Directory.CreateDirectory(nestedDirectory);
         var sourceFilePath = Path.Combine(nestedDirectory, "alpha.txt");
-        await File.WriteAllTextAsync(sourceFilePath, "alpha");
+        await File.WriteAllTextAsync(sourceFilePath, "alpha", TestContext.Current.CancellationToken);
 
         var service = new FileOperationsService();
 
-        var result = await service.MoveAsync(sourceDirectory.Path, destinationDirectory.Path);
+        var result = await service.MoveAsync(sourceDirectory.Path, destinationDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().ContainSingle();
         var movedPath = Path.Combine(destinationDirectory.Path, "nested", "alpha.txt");
@@ -54,12 +54,12 @@ public sealed class FileOperationsServiceTests
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
         var textFilePath = Path.Combine(sourceDirectory.Path, "alpha.txt");
         var noExtensionFilePath = Path.Combine(sourceDirectory.Path, "beta");
-        await File.WriteAllTextAsync(textFilePath, "alpha");
-        await File.WriteAllTextAsync(noExtensionFilePath, "beta");
+        await File.WriteAllTextAsync(textFilePath, "alpha", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(noExtensionFilePath, "beta", TestContext.Current.CancellationToken);
 
         var service = new FileOperationsService();
 
-        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path);
+        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().HaveCount(2);
         File.Exists(Path.Combine(sourceDirectory.Path, "txt", "alpha.txt")).Should().BeTrue();
@@ -78,12 +78,12 @@ public sealed class FileOperationsServiceTests
         Directory.CreateDirectory(nestedDirectory);
         var alreadySortedPath = Path.Combine(targetDirectory, "alpha.txt");
         var nestedFilePath = Path.Combine(nestedDirectory, "alpha.txt");
-        await File.WriteAllTextAsync(alreadySortedPath, "already-sorted");
-        await File.WriteAllTextAsync(nestedFilePath, "from-nested");
+        await File.WriteAllTextAsync(alreadySortedPath, "already-sorted", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(nestedFilePath, "from-nested", TestContext.Current.CancellationToken);
 
         var service = new FileOperationsService();
 
-        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path);
+        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path, TestContext.Current.CancellationToken);
 
         var renamedPath = Path.Combine(targetDirectory, "alpha(1).txt");
         result.SkippedPaths.Should().ContainSingle().Which.Should().Be(alreadySortedPath);
@@ -103,14 +103,14 @@ public sealed class FileOperationsServiceTests
         var readableFile = Path.Combine(sourceDirectory.Path, "a.txt");
         var dsStore = Path.Combine(sourceDirectory.Path, ".DS_Store");
         var lockedDirectory = Directory.CreateDirectory(Path.Combine(sourceDirectory.Path, "locked"));
-        await File.WriteAllTextAsync(readableFile, "aa");
-        await File.WriteAllTextAsync(dsStore, "x");
-        await File.WriteAllTextAsync(Path.Combine(lockedDirectory.FullName, "secret.txt"), "cc");
+        await File.WriteAllTextAsync(readableFile, "aa", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(dsStore, "x", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(lockedDirectory.FullName, "secret.txt"), "cc", TestContext.Current.CancellationToken);
         using var locked = new LockedDirectory(lockedDirectory.FullName);
 
         var service = new FileOperationsService();
 
-        var result = await service.MoveAsync(sourceDirectory.Path, destinationDirectory.Path);
+        var result = await service.MoveAsync(sourceDirectory.Path, destinationDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().ContainSingle();
         File.Exists(Path.Combine(destinationDirectory.Path, "a.txt")).Should().BeTrue();
@@ -128,13 +128,13 @@ public sealed class FileOperationsServiceTests
         using var destinationDirectory = TestEnvironment.CreateTemporaryDirectory();
         var readableFile = Path.Combine(sourceDirectory.Path, "a.txt");
         var lockedDirectory = Directory.CreateDirectory(Path.Combine(sourceDirectory.Path, "locked"));
-        await File.WriteAllTextAsync(readableFile, "aa");
-        await File.WriteAllTextAsync(Path.Combine(lockedDirectory.FullName, "secret.txt"), "cc");
+        await File.WriteAllTextAsync(readableFile, "aa", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(lockedDirectory.FullName, "secret.txt"), "cc", TestContext.Current.CancellationToken);
         using var locked = new LockedDirectory(lockedDirectory.FullName);
 
         var service = new FileOperationsService();
 
-        var result = await service.CopyAsync(sourceDirectory.Path, destinationDirectory.Path);
+        var result = await service.CopyAsync(sourceDirectory.Path, destinationDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().ContainSingle();
         File.Exists(Path.Combine(destinationDirectory.Path, "a.txt")).Should().BeTrue();

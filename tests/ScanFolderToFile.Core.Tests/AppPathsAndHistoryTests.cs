@@ -30,7 +30,9 @@ public sealed class AppPathsAndHistoryTests
         var paths = new MacAppPaths(outputDirectory.Path);
         var historyStore = new JsonHistoryStore();
 
-        var entries = await historyStore.ReadAsync(paths.GetHistoryFilePath(paths.GetDefaultOutputFolder()));
+        var entries = await historyStore.ReadAsync(
+            paths.GetHistoryFilePath(paths.GetDefaultOutputFolder()),
+            TestContext.Current.CancellationToken);
 
         entries.Should().BeEmpty();
     }
@@ -55,9 +57,9 @@ public sealed class AppPathsAndHistoryTests
             CreatedAt = new DateTime(2024, 1, 2, 8, 0, 0, DateTimeKind.Local)
         };
 
-        await historyStore.AppendAsync(historyPath, olderEntry);
-        await historyStore.AppendAsync(historyPath, newerEntry);
-        var entries = await historyStore.ReadAsync(historyPath);
+        await historyStore.AppendAsync(historyPath, olderEntry, TestContext.Current.CancellationToken);
+        await historyStore.AppendAsync(historyPath, newerEntry, TestContext.Current.CancellationToken);
+        var entries = await historyStore.ReadAsync(historyPath, TestContext.Current.CancellationToken);
 
         entries.Select(entry => entry.FileName).Should().ContainInOrder("second.pdf", "first.txt");
     }
@@ -68,10 +70,10 @@ public sealed class AppPathsAndHistoryTests
         using var outputDirectory = TestEnvironment.CreateTemporaryDirectory();
         var paths = new MacAppPaths(outputDirectory.Path);
         var historyPath = paths.GetHistoryFilePath(paths.GetDefaultOutputFolder());
-        await File.WriteAllTextAsync(historyPath, "{not-valid-json");
+        await File.WriteAllTextAsync(historyPath, "{not-valid-json", TestContext.Current.CancellationToken);
         var historyStore = new JsonHistoryStore();
 
-        var action = async () => await historyStore.ReadAsync(historyPath);
+        var action = async () => await historyStore.ReadAsync(historyPath, TestContext.Current.CancellationToken);
 
         await action.Should().ThrowAsync<InvalidDataException>();
     }

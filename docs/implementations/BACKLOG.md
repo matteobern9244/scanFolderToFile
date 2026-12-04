@@ -35,7 +35,7 @@ Nothing pending.
 - **Summary**: Avalonia 11.3.9 pulls `Tmds.DBus.Protocol` 0.21.2 (advisory GHSA-xrw6-gwf8-vvr9, high); with `TreatWarningsAsErrors` the restore of `ScanFolderToFile.App` and `App.Tests` fails, so the App cannot build here or in CI. Avalonia 11.3.23 depends on 0.21.3, Avalonia 12.1.6 on 0.94.1: bump Avalonia (patch now, or straight to 12 in [[BKLG-006]]), regenerate the `packages.lock.json` files, confirm the warning is gone.
 
 ## BKLG-006 — Upgrade toolchain and packages to the latest available versions
-- **Status**: in-progress — Avalonia 12.1.6, App.Tests on xunit v3 and macOS pack 26.5 done locally (2026-11-12); next: Core.Tests to xunit v3, test packages, QuestPDF, then .NET 11
+- **Status**: in-progress — Avalonia 12.1.6, App.Tests + Core.Tests on xunit v3 (`3.2.2`) and test stack (`Microsoft.NET.Test.Sdk` 18.12.0, `xunit.runner.visualstudio` 4.0.1, `coverlet.collector` 10.1.1) done and verified (2026-12-04); `FluentAssertions` held at 8.2.0 pending licence decision; next: QuestPDF (P5), then .NET 11 (P2)
 - **Priority**: medium
 - **Added**: 2026-11-12
 - **Manual**: yes (confirm the FluentAssertions 8 licence fits the project's use, or pick a replacement)

@@ -29,14 +29,14 @@ public sealed class CoveragePassTests
     {
         using var tempDirectory = TestEnvironment.CreateTemporaryDirectory();
         var invalidOutputPath = Path.Combine(tempDirectory.Path, "occupied.txt");
-        await File.WriteAllTextAsync(invalidOutputPath, "occupied");
+        await File.WriteAllTextAsync(invalidOutputPath, "occupied", TestContext.Current.CancellationToken);
 
         new TxtExportService().SupportedFormat.Should().Be(OutputFormat.Txt);
         new MarkdownExportService().SupportedFormat.Should().Be(OutputFormat.Markdown);
         new PdfExportService().SupportedFormat.Should().Be(OutputFormat.Pdf);
 
-        var txtAction = async () => await new TxtExportService().ExportAsync(new[] { "alpha" }, invalidOutputPath);
-        var markdownAction = async () => await new MarkdownExportService().ExportAsync(new[] { "alpha" }, invalidOutputPath);
+        var txtAction = async () => await new TxtExportService().ExportAsync(new[] { "alpha" }, invalidOutputPath, TestContext.Current.CancellationToken);
+        var markdownAction = async () => await new MarkdownExportService().ExportAsync(new[] { "alpha" }, invalidOutputPath, TestContext.Current.CancellationToken);
 
         await txtAction.Should().ThrowAsync<OutputGenerationException>();
         await markdownAction.Should().ThrowAsync<OutputGenerationException>();
@@ -48,10 +48,10 @@ public sealed class CoveragePassTests
         using var outputDirectory = TestEnvironment.CreateTemporaryDirectory();
         var service = new TxtExportService();
 
-        var outputPath = await service.ExportAsync(Array.Empty<string>(), outputDirectory.Path);
+        var outputPath = await service.ExportAsync(Array.Empty<string>(), outputDirectory.Path, TestContext.Current.CancellationToken);
 
         File.Exists(outputPath).Should().BeTrue();
-        (await File.ReadAllTextAsync(outputPath)).Should().BeEmpty();
+        (await File.ReadAllTextAsync(outputPath, TestContext.Current.CancellationToken)).Should().BeEmpty();
     }
 
     [Fact]
@@ -66,9 +66,10 @@ public sealed class CoveragePassTests
                 Path.Combine("/tmp", "alpha.txt"),
                 Path.Combine("/tmp", "beta.md")
             },
-            outputDirectory.Path);
+            outputDirectory.Path,
+            TestContext.Current.CancellationToken);
 
-        var content = await File.ReadAllTextAsync(outputPath);
+        var content = await File.ReadAllTextAsync(outputPath, TestContext.Current.CancellationToken);
         content.Should().Contain("alpha.txt");
         content.Should().Contain("beta.md");
         content.Should().NotContain("/tmp/");
@@ -92,14 +93,14 @@ public sealed class CoveragePassTests
     {
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
         using var outputDirectory = TestEnvironment.CreateTemporaryDirectory();
-        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "first");
+        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "first", TestContext.Current.CancellationToken);
         var zipFolder = Path.Combine(outputDirectory.Path, AppStrings.Files.ZipDirectoryName);
         Directory.CreateDirectory(zipFolder);
         var existingZipPath = Path.Combine(zipFolder, AppStrings.Files.OutputZipFileName);
-        await File.WriteAllTextAsync(existingZipPath, "stale");
+        await File.WriteAllTextAsync(existingZipPath, "stale", TestContext.Current.CancellationToken);
         var service = new ZipArchiveService();
 
-        var recreatedPath = await service.CreateZipAsync(sourceDirectory.Path, zipFolder);
+        var recreatedPath = await service.CreateZipAsync(sourceDirectory.Path, zipFolder, TestContext.Current.CancellationToken);
 
         recreatedPath.Should().Be(existingZipPath);
         new FileInfo(recreatedPath).Length.Should().BeGreaterThan(0);
@@ -123,10 +124,10 @@ public sealed class CoveragePassTests
     public async Task FileOperationsService_CopyAsync_WhenDestinationMatchesSource_Throws()
     {
         using var sourceDirectory = TestEnvironment.CreateTemporaryDirectory();
-        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "alpha");
+        await File.WriteAllTextAsync(Path.Combine(sourceDirectory.Path, "alpha.txt"), "alpha", TestContext.Current.CancellationToken);
         var service = new FileOperationsService();
 
-        var action = async () => await service.CopyAsync(sourceDirectory.Path, sourceDirectory.Path);
+        var action = async () => await service.CopyAsync(sourceDirectory.Path, sourceDirectory.Path, TestContext.Current.CancellationToken);
 
         await action.Should().ThrowAsync<InvalidOperationException>();
     }
@@ -138,11 +139,11 @@ public sealed class CoveragePassTests
         using var destinationDirectory = TestEnvironment.CreateTemporaryDirectory();
         var sourceFilePath = Path.Combine(sourceDirectory.Path, "alpha.txt");
         var existingPath = Path.Combine(destinationDirectory.Path, "alpha.txt");
-        await File.WriteAllTextAsync(sourceFilePath, "alpha");
-        await File.WriteAllTextAsync(existingPath, "existing");
+        await File.WriteAllTextAsync(sourceFilePath, "alpha", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(existingPath, "existing", TestContext.Current.CancellationToken);
         var service = new FileOperationsService();
 
-        var result = await service.CopyAsync(sourceDirectory.Path, destinationDirectory.Path);
+        var result = await service.CopyAsync(sourceDirectory.Path, destinationDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().ContainSingle();
         Path.GetFileName(result.AffectedPaths[0]).Should().Be("alpha(1).txt");
@@ -155,10 +156,10 @@ public sealed class CoveragePassTests
         var targetDirectory = Path.Combine(sourceDirectory.Path, "txt");
         Directory.CreateDirectory(targetDirectory);
         var sourceFilePath = Path.Combine(targetDirectory, "alpha.txt");
-        await File.WriteAllTextAsync(sourceFilePath, "alpha");
+        await File.WriteAllTextAsync(sourceFilePath, "alpha", TestContext.Current.CancellationToken);
         var service = new FileOperationsService();
 
-        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path);
+        var result = await service.ReorderByExtensionAsync(sourceDirectory.Path, TestContext.Current.CancellationToken);
 
         result.AffectedPaths.Should().BeEmpty();
         result.SkippedPaths.Should().ContainSingle().Which.Should().Be(sourceFilePath);
@@ -171,7 +172,7 @@ public sealed class CoveragePassTests
     {
         var service = new FileOperationsService();
 
-        var action = async () => await service.ReorderByExtensionAsync(" ");
+        var action = async () => await service.ReorderByExtensionAsync(" ", TestContext.Current.CancellationToken);
 
         await action.Should().ThrowAsync<ArgumentException>();
     }
@@ -181,7 +182,7 @@ public sealed class CoveragePassTests
     {
         var service = new FileOperationsService();
 
-        var action = async () => await service.ReorderByExtensionAsync(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()));
+        var action = async () => await service.ReorderByExtensionAsync(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()), TestContext.Current.CancellationToken);
 
         await action.Should().ThrowAsync<DirectoryNotFoundException>();
     }
@@ -213,7 +214,7 @@ public sealed class CoveragePassTests
             new DuplicateDetector(),
             new SystemClock());
 
-        var action = async () => await service.ExecuteAsync(new Core.Models.ScanRequest());
+        var action = async () => await service.ExecuteAsync(new Core.Models.ScanRequest(), TestContext.Current.CancellationToken);
 
         await action.Should().ThrowAsync<InvalidScanRequestException>();
     }

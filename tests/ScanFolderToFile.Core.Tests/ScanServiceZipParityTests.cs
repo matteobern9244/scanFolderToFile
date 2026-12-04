@@ -17,7 +17,7 @@ public sealed class ScanServiceZipParityTests
         var duplicateDetector = new RecordingDuplicateDetector();
         var service = CreateService(collector, exportService, historyStore, archiveService, duplicateDetector);
 
-        var result = await service.ExecuteAsync(CreateZipRequest());
+        var result = await service.ExecuteAsync(CreateZipRequest(), TestContext.Current.CancellationToken);
 
         result.CollectedItems.Should().BeEmpty();
         result.GeneratedFilePath.Should().BeNull();
@@ -35,7 +35,7 @@ public sealed class ScanServiceZipParityTests
         var duplicateDetector = new RecordingDuplicateDetector();
         var service = CreateService(collector, exportService, historyStore, archiveService, duplicateDetector);
 
-        _ = await service.ExecuteAsync(CreateZipRequest());
+        _ = await service.ExecuteAsync(CreateZipRequest(), TestContext.Current.CancellationToken);
 
         historyStore.Entries.Should().ContainSingle();
         historyStore.Entries[0].FileName.Should().Be(Path.GetFileName(archiveService.NextZipPath));
@@ -51,7 +51,7 @@ public sealed class ScanServiceZipParityTests
         var duplicateDetector = new RecordingDuplicateDetector();
         var service = CreateService(collector, exportService, historyStore, archiveService, duplicateDetector);
 
-        var result = await service.ExecuteAsync(CreateZipRequest());
+        var result = await service.ExecuteAsync(CreateZipRequest(), TestContext.Current.CancellationToken);
 
         duplicateDetector.CallCount.Should().Be(0);
         result.DuplicateGroups.Should().BeEmpty();
@@ -67,7 +67,7 @@ public sealed class ScanServiceZipParityTests
         var duplicateDetector = new RecordingDuplicateDetector();
         var service = CreateService(collector, exportService, historyStore, archiveService, duplicateDetector);
 
-        _ = await service.ExecuteAsync(CreateZipRequest());
+        _ = await service.ExecuteAsync(CreateZipRequest(), TestContext.Current.CancellationToken);
 
         collector.CallCount.Should().Be(0);
     }

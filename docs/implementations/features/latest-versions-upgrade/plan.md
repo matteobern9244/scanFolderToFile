@@ -8,11 +8,11 @@
 | Microsoft.macOS runtime pack (net10.0) | 26.2.10197 | 26.2.10233 | 26.5.10318 (net10.0_26.5); net11 pack not checked |
 | Avalonia (+ Desktop, Fluent, Headless) | 11.3.9 | 11.3.23 | 12.1.6 |
 | QuestPDF | 2024.12.1 | — (calendar versions) | 2026.9.2 |
-| xunit | 2.9.3 | 2.9.3 | xunit.v3 4.0.3 (Avalonia.Headless.XUnit 12.x requires xunit.v3) |
-| xunit.runner.visualstudio | 3.1.4 | 3.1.x | 4.0.1 |
-| Microsoft.NET.Test.Sdk | 17.14.1 | 17.x | 18.12.0 |
+| xunit | — (removed) | — | xunit.v3 3.2.2 (aligned across App.Tests and Core.Tests; Avalonia.Headless.XUnit 12.1.6 is built on 3.2.2, 4.x not used) |
+| xunit.runner.visualstudio | 4.0.1 | 4.0.1 | 4.0.1 |
+| Microsoft.NET.Test.Sdk | 18.12.0 | 18.12.0 | 18.12.0 |
 | FluentAssertions | 8.2.0 | 8.11.0 | 8.11.0 (v8 needs a paid licence for commercial use) |
-| coverlet.collector | 6.0.4 | 6.x | 10.1.0 |
+| coverlet.collector | 10.1.1 | 10.1.1 | 10.1.1 |
 
 Re-check the numbers when a slice starts: they move.
 
@@ -31,8 +31,14 @@ Re-check the numbers when a slice starts: they move.
 |---|---|
 | **P1** decide the scope: current majors only, or .NET 11 + Avalonia 12 + xunit v3 | ✅ — 2026-11-12, the user chose the latest majors: .NET 11, Avalonia 12, xunit v3 |
 | **P2** SDK + `global.json` (+ TFM if .NET 11) | 📋 not started |
-| **P3** test stack: Test.Sdk, runner, coverlet, FluentAssertions (xunit v3 if Avalonia 12) | ⏳ — App.Tests on `xunit.v3` 3.2.2 (the version `Avalonia.Headless.XUnit` 12.1.6 is built on; 4.x not used); Core.Tests still xunit 2; Test.Sdk, runner, coverlet, FluentAssertions not bumped |
+| **P3** test stack: Test.Sdk, runner, coverlet, FluentAssertions (xunit v3 if Avalonia 12) | ⏳ — 2026-12-04: `Core.Tests` migrated to `xunit.v3` 3.2.2 (aligned with `App.Tests` / `Avalonia.Headless.XUnit` 12.1.6), `xunit` 2.9.3 removed, `Microsoft.NET.Test.Sdk` 18.12.0, `xunit.runner.visualstudio` 4.0.1, `coverlet.collector` 10.1.1 (verified: locked restore, build, 121/121 tests with Cobertura coverage, `dotnet format --verify-no-changes` clean); `FluentAssertions` held at 8.2.0 pending licence decision |
 | **P4** Avalonia | ✅ — 12.1.6; build clean, App tests green; checked by screenshot (layout defects in [[BKLG-008]]); regression found and fixed: Avalonia 12 no longer sets the Dock icon from `Window.Icon`, now set at startup by `MacDockIconService`, and the bundle gets an `.icns` |
 | **P5** QuestPDF (check the exporter output and the Community licence setting) | 📋 not started |
 | **P6** macOS runtime pack | ✅ — `Microsoft.macOS.Runtime.osx.net10.0_26.5` 26.5.10318 (latest for net10.0), see [[BKLG-001]] P3 |
-| **P7** `README.md`, `CHANGELOG.md`, `CLAUDE.md` | ⏳ — updated for the Avalonia 12 / xunit v3 / macOS pack slice; to repeat for each next slice |
+| **P7** `README.md`, `CHANGELOG.md`, `CLAUDE.md` | ⏳ — updated for Avalonia 12 / macOS pack slice and for `Core.Tests` xunit v3 / test stack slice; to repeat for each next slice |
+
+## Fase P5 — QuestPDF: decisioni
+
+- Aggiornare solo `QuestPDF` in `Directory.Packages.props` alla versione stabile più recente su NuGet (re-check al momento della slice; 2026.9.2 al 2026-11-12) e rigenerare i `packages.lock.json`.
+- Verificare `PdfExportService` (impostazione `QuestPDF.Settings.License = LicenseType.Community`, compatibilità API e generazione di un PDF valido nei test).
+- `FluentAssertions` resta fermo a `8.2.0` finché Matteo non decide se confermare la licenza v8 o sostituirlo (es. `Shouldly` / `AwesomeAssertions` / `Assert`).
