@@ -7,9 +7,9 @@
     MinWidth="760"
     MinHeight="520"
     Icon="/Assets/Deleket-Sleek-Xp-Basic-Files.ico">
-  <Grid Margin="22" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16">
+  <Grid Margin="22" RowDefinitions="Auto,Auto,*" RowSpacing="16">
     <Border Grid.Row="0" Padding="18" Classes="hero-card">
-      <TextBlock x:Name="DuplicatesSummaryTextBlock" Classes="section-title" Foreground="{DynamicResource HeroForegroundBrush}" />
+      <TextBlock x:Name="DuplicatesSummaryTextBlock" Classes="section-title" TextWrapping="Wrap" Foreground="{DynamicResource HeroForegroundBrush}" />
     </Border>
 
     <Border Grid.Row="1" Padding="16,14" Classes="card">
@@ -22,7 +22,7 @@
           <ListBox.ItemTemplate>
             <DataTemplate>
               <StackPanel Margin="0,4" Spacing="2">
-                <TextBlock Text="{Binding DisplayText}" Classes="field-label" />
+                <TextBlock Text="{Binding DisplayText}" Classes="field-label" TextWrapping="Wrap" />
                 <TextBlock Text="{Binding FilePath}" Classes="subtle-copy" FontSize="12" />
               </StackPanel>
             </DataTemplate>

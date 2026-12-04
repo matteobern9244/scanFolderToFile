@@ -30,13 +30,13 @@ The choice depends on [[BKLG-002]]; P1 and P2 do not.
 
 | | state |
 |---|---|
-| **P1** install the SDK locally in `./.dotnet` with `dotnet-install.sh` (no sudo): 10.0.1xx for the baseline, 11.0.100 for [[BKLG-006]] | ✅ — 2026-11-12: SDK 10.0.115 and 11.0.100 in `./.dotnet`; `global.json` resolves 10.0.115 |
-| **P2** green baseline on the current pins: restore `--locked-mode`, build, test, format | ✅ — Core green on the current pins (51/51); the App could not restore on them (NU1903, [[BKLG-007]]), so by the user's choice its baseline is on Avalonia 12.1.6: build clean, 95/95 tests, format clean |
-| **P3** make the `Microsoft.macOS` reference resolvable in a fresh clone (option A or B) | ✅ — option A: `PackageDownload` of `Microsoft.macOS.Runtime.osx.net10.0_26.5` 26.5.10318 in `Directory.Build.props`, enabled by `UseMacOSBindings`; App builds and launches locally |
-| **P4** run `modern-ci.yml` on the porting branch (add the branch or `workflow_dispatch`); no macOS workload step needed with option A | ⏳ — `workflow_dispatch` is now its only trigger (CI switched off by the user 2026-11-12); a manual run is still to do |
-| **P5** update `CLAUDE.md` (.NET SDK section) and `README.md` setup | ✅ — both describe the local SDK and the NuGet runtime pack |
+| **P1** install the SDK locally in `./.dotnet` with `dotnet-install.sh` (no sudo): 10.0.1xx for the baseline, 11.0.100 for [[BKLG-006]] | ✅ — 2026-11-12: SDK 10.0.115 and 11.0.100 in `./.dotnet`; `global.json` subsequently moved to `11.0.100` (`rollForward: latestPatch`) in [[BKLG-006]] |
+| **P2** green baseline on the current pins: restore `--locked-mode`, build, test, format | ✅ — baseline established on Avalonia 12.1.6 and re-verified on `net11.0` (`123/123` tests, locked restore, Release build, format clean) |
+| **P3** make the `Microsoft.macOS` reference resolvable in a fresh clone (option A, B, or D) | ✅ — initially solved via option A (`PackageDownload` in `Directory.Build.props`), then superseded by option D in [[BKLG-002]] (native AppKit bridge and `Microsoft.macOS.dll` reference removed completely; no macOS workload or pack needed) |
+| **P4** run `modern-ci.yml` on the porting branch (add the branch or `workflow_dispatch`) | ⏭️ — delegated to [[BKLG-011]] by the user's decision (2026-11-12, confirmed 2026-12-04): GitHub CI/CD remains disabled until `BKLG-011` revalidates and re-enables it |
+| **P5** update `AGENTS.md` / `CLAUDE.md` (.NET SDK section) and `README.md` setup | ✅ — `AGENTS.md` and `README.md` describe the local `.NET 11` SDK (`./.dotnet`), `net11.0` TFM, and the removal of `Microsoft.macOS` |
 
 ## Acceptance
 
-- In a fresh clone: `./start_scanfolder.command` restores, builds, tests and launches the app.
-- `modern-ci.yml`, started by hand, is green on the porting branch.
+- In a fresh clone: `./start_scanfolder.command` (`--publish` for `dist/ScanFolderToFile.app`) restores with `--locked-mode`, builds, tests and packages the app without requiring any macOS workload or local `.dotnet/packs` folder. ✅
+- Remote validation of `modern-ci.yml` on GitHub is explicitly deferred to [[BKLG-011]] while CI/CD remains disabled.

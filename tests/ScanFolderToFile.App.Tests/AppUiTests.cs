@@ -282,6 +282,78 @@ public sealed class AppUiTests : IDisposable
         window.CanPrint.Should().BeFalse();
     }
 
+    [AvaloniaFact]
+    public void DuplicatesWindow_AtMinSize_WrapsTextAndFitsButtons()
+    {
+        var longFolder = Path.Combine(_tempRoot, "archivio-documenti-molto-lungo-per-verifica-layout");
+        Directory.CreateDirectory(longFolder);
+        var fileA = Path.Combine(longFolder, "documento-con-nome-particolarmente-lungo-copia-1.pdf");
+        var fileB = Path.Combine(longFolder, "documento-con-nome-particolarmente-lungo-copia-2.pdf");
+        File.WriteAllText(fileA, "a");
+        File.WriteAllText(fileB, "b");
+
+        var window = new DuplicatesWindow(
+            new[]
+            {
+                new DuplicateFileGroup
+                {
+                    BaseName = "documento-con-nome-particolarmente-lungo",
+                    FilePaths = new[] { fileA, fileB },
+                },
+            },
+            new FakeExternalLauncher());
+
+        window.Width = window.MinWidth;
+        window.Height = window.MinHeight;
+        window.Show();
+        window.UpdateLayout();
+
+        var summary = window.FindControl<TextBlock>(AppStrings.Ui.DuplicatesSummaryTextBlockName)!;
+        var status = window.FindControl<TextBlock>(AppStrings.Ui.DuplicatesStatusTextBlockName)!;
+        var openFileButton = window.FindControl<Button>(AppStrings.Ui.DuplicatesOpenFileButtonName)!;
+        var openFolderButton = window.FindControl<Button>(AppStrings.Ui.DuplicatesOpenFolderButtonName)!;
+
+        summary.TextWrapping.Should().Be(Avalonia.Media.TextWrapping.Wrap);
+        status.Classes.Should().Contain("body-copy");
+        openFileButton.Bounds.Width.Should().BeGreaterThanOrEqualTo(openFileButton.DesiredSize.Width);
+        openFolderButton.Bounds.Width.Should().BeGreaterThanOrEqualTo(openFolderButton.DesiredSize.Width);
+        openFileButton.Bounds.Height.Should().BeGreaterThan(0);
+        openFolderButton.Bounds.Height.Should().BeGreaterThan(0);
+
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void PrintPreviewWindow_AtMinSize_WrapsTextAndFitsButtons()
+    {
+        var longPath = Path.Combine(_tempRoot, "archivio-molto-lungo", "scansione-contenuto-cartella-completo.txt");
+        Directory.CreateDirectory(Path.GetDirectoryName(longPath)!);
+        File.WriteAllText(longPath, "Riga 1\nRiga 2\nRiga 3");
+
+        var window = new PrintPreviewWindow("Riga 1\nRiga 2\nRiga 3", longPath, new FakeExternalLauncher(), new FakePrintService());
+        window.Width = window.MinWidth;
+        window.Height = window.MinHeight;
+        window.Show();
+        window.UpdateLayout();
+
+        var summary = window.FindControl<TextBlock>(AppStrings.Ui.PrintPreviewSummaryTextBlockName)!;
+        var status = window.FindControl<TextBlock>(AppStrings.Ui.PrintPreviewStatusTextBlockName)!;
+        var printButton = window.FindControl<Button>(AppStrings.Ui.PrintPreviewPrintButtonName)!;
+        var openFileButton = window.FindControl<Button>(AppStrings.Ui.PrintPreviewOpenFileButtonName)!;
+        var closeButton = window.FindControl<Button>(AppStrings.Ui.PrintPreviewCloseButtonName)!;
+
+        summary.TextWrapping.Should().Be(Avalonia.Media.TextWrapping.Wrap);
+        status.Classes.Should().Contain("body-copy");
+        printButton.Bounds.Width.Should().BeGreaterThanOrEqualTo(printButton.DesiredSize.Width);
+        openFileButton.Bounds.Width.Should().BeGreaterThanOrEqualTo(openFileButton.DesiredSize.Width);
+        closeButton.Bounds.Width.Should().BeGreaterThanOrEqualTo(closeButton.DesiredSize.Width);
+        printButton.Bounds.Height.Should().BeGreaterThan(0);
+        openFileButton.Bounds.Height.Should().BeGreaterThan(0);
+        closeButton.Bounds.Height.Should().BeGreaterThan(0);
+
+        window.Close();
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_tempRoot))

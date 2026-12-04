@@ -2,6 +2,20 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-001 — Reproducible toolchain: .NET SDK, macOS pack and modern CI
+- **Status**: done — 2026-12-04
+- **Priority**: high
+- **Added**: 2026-11-12
+- **Doc**: [plan.md](bugs/toolchain-macos-reference/plan.md)
+- **Resolution**: Realigned [plan.md](bugs/toolchain-macos-reference/plan.md) to the post-`BKLG-002` / post-`BKLG-006` state: `.NET 11 SDK` (`11.0.100` in `./.dotnet` and `global.json` with `rollForward: latestPatch`) and `net11.0` TFM across the modern solution, with `Microsoft.macOS.dll` and `UseMacOSBindings` removed completely in `BKLG-002` (option D, eliminating any dependency on local `.dotnet/packs` or the `macos` workload). Local end-to-end verification green via `dotnet restore --locked-mode`, `dotnet build`, `dotnet test` (123/123), `dotnet format --verify-no-changes`, and `./start_scanfolder.command --publish` (`dist/ScanFolderToFile.app` generated). P4 (remote GitHub CI run of `modern-ci.yml`) is explicitly delegated to `BKLG-011` per the user's choice to keep CI/CD disabled.
+
+## BKLG-008 — Clipped labels and squashed text in the macOS windows
+- **Status**: done — 2026-12-04
+- **Priority**: medium
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Main layout fixes shipped in commit `319f09a` (wrapping button text in `App.axaml`, 3×3 main action grid, auto-sized label/browse columns, content-sized `FilterWindow`, verified on main, Filtri, Storico, Copia/Sposta, Editor). Completed final verification of `DuplicatesWindow` and `PrintPreviewWindow`: added `TextWrapping="Wrap"` to `DuplicatesSummaryTextBlock` and the duplicate item `DisplayText` in `src/ScanFolderToFile.App/DuplicatesWindow.axaml` (removing an unused trailing `Auto` row in the root `Grid`), confirmed `PrintPreviewWindow.axaml` already wraps summary, status, preview, and buttons cleanly, and added headless layout tests (`DuplicatesWindow_AtMinSize_WrapsTextAndFitsButtons`, `PrintPreviewWindow_AtMinSize_WrapsTextAndFitsButtons`) in `tests/ScanFolderToFile.App.Tests/AppUiTests.cs`. Verified with locked restore, build (0 warnings/errors), full test suite with coverage (123/123: Core 68/68, App 55/55), `dotnet format --verify-no-changes`, and `./start_scanfolder.command --publish` (`dist/ScanFolderToFile.app` generated).
+
 ## BKLG-003 — macOS-safe file enumeration (inaccessible folders, `.DS_Store`)
 - **Status**: done — 2026-12-04
 - **Priority**: high

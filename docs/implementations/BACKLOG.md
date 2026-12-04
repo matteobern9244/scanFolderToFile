@@ -18,26 +18,10 @@ Nothing pending.
 
 ## Open
 
-## BKLG-008 — Clipped labels and squashed text in the macOS windows
-- **Status**: in-progress — fixed in the working tree 2026-11-12 (button text wraps, main actions on a 3×3 grid, auto label/browse columns, `FilterWindow` sized to content); verified by screenshots of main, Filtri, Storico, Copia/Sposta, editor; Duplicati and Anteprima di stampa not opened (need a scan); not committed
-- **Priority**: medium
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: —
-- **Summary**: `MainWindow.axaml` packs the action buttons into 4 and 5 equal columns of a ~540 px card, so labels read "Storico Fi", "Altre oper", "Apri cartella fi"; the 132 px browse buttons cut "Seleziona cartella..."; the 124 px label column cuts "Cartella da scansionare" (same in `UtilitiesWindow`: "Cartella di destinazi"). `FilterWindow.axaml` is fixed at 560×420 and its status line is cut in half. Fix with content-sized layouts (wrapping rows, auto label columns, `SizeToContent`) and check every window by screenshot.
-
-## BKLG-001 — Reproducible toolchain: .NET SDK, macOS pack and modern CI
-- **Status**: in-progress — P1–P3 done locally: SDK in `./.dotnet`, locked restore re-downloads the macOS pack from an empty cache, `./start_scanfolder.command --publish` green; P4 parked: CI switched off by the user on 2026-11-12 (legacy workflow disabled on GitHub, `modern-ci.yml` manual only), so the remote check waits for a manual run
-- **Priority**: high
-- **Added**: 2026-11-12
-- **Manual**: yes (approve the SDK download; push the branch so CI can run)
-- **Doc**: [plan.md](bugs/toolchain-macos-reference/plan.md)
-- **Summary**: The App and App.Tests reference `Microsoft.macOS.dll` through a `HintPath` into the git-ignored `./.dotnet/packs/...26.2.10197`, which no fresh clone or CI runner has, and `modern-ci.yml` runs only on `main` (never on this branch). Install the SDK locally, make the reference resolvable everywhere, run the modern CI on the porting branch.
-
 ## BKLG-011 — Ricontrollare e rivalidare la CI/CD su GitHub
-- **Status**: open — CI switched off on 2026-11-12 by the user's choice; kept as the last entry on request
+- **Status**: open — CI switched off on 2026-11-12 by the user's choice (confirmed 2026-12-04); kept as the last entry on request
 - **Priority**: low
 - **Added**: 2026-11-12
 - **Manual**: yes (decide when the CI goes back on; re-enable `NetFramework.CI` in GitHub › Actions, or approve `gh workflow enable`)
 - **Doc**: —
-- **Summary**: Review and revalidate the GitHub CI/CD before turning it back on: legacy `ci.yml` (disabled, last run on `main` failed on 2026-02-28), `modern-ci.yml` and `modern-manual.yml` (manual only) with the Avalonia 12 / NuGet macOS pack setup, the coverage gate (88% line / 71% branch, never computed on the new code), publish and bundle artifacts; then restore the automatic triggers and close [[BKLG-001]] P4.
+- **Summary**: Review and revalidate the GitHub CI/CD before turning it back on: legacy `ci.yml` (disabled, last run on `main` failed on 2026-02-28), `modern-ci.yml` and `modern-manual.yml` (manual only, updated to `.NET 11` / `net11.0` without `Microsoft.macOS`), the coverage gate (88% line / 71% branch, never computed on the new code), publish and bundle artifacts; then run `modern-ci.yml` on `porting_mac_os` (the remote check delegated from [[BKLG-001]] P4) and restore the automatic triggers.
