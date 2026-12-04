@@ -77,6 +77,7 @@ public sealed class CoveragePassTests : IDisposable
         services.RichTextEditorService.Should().BeOfType<AvaloniaRichTextEditorService>();
         services.PrintWorkflowService.Should().BeOfType<AvaloniaPrintWorkflowService>();
         services.EditorWindowLauncher.Should().BeOfType<DefaultEditorWindowLauncher>();
+        services.ThemeService.Should().BeOfType<AppThemeService>();
     }
 
     [Fact]
@@ -640,6 +641,11 @@ public sealed class CoveragePassTests : IDisposable
             var path = Path.Combine(_documentsRoot, AppStrings.Files.ContentDirectoryName);
             Directory.CreateDirectory(path);
             return path;
+        }
+
+        public string GetSettingsFilePath()
+        {
+            return Path.Combine(GetDefaultOutputFolder(), AppStrings.Files.SettingsFileName);
         }
 
         public string GetZipFolder(string outputFolder)

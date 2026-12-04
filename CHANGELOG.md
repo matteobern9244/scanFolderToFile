@@ -8,6 +8,7 @@ Questo changelog segue il formato di [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- Tema scuro predefinito all'avvio con switch runtime `Altro` › `Tema chiaro` nel menu nativo, palette centralizzata nei `ThemeDictionaries` (`Dark` + `Light`) in `App.axaml`, servizio `AppThemeService` fuori dal code-behind delle finestre e persistenza della scelta in `~/Documents/CONTENT/AppSettings.json` tramite `IAppPaths` e `JsonThemePreferenceStore` (fallback a `Dark` se il file manca o e' corrotto)
 - `AGENTS.md` con regole operative del repository per agenti, workflow di modifica, test e policy pre-commit
 - Coverage pass dedicata con nuovi test mirati file-per-file su `Core` e `App` per aumentare la copertura reale del codice moderno
 - Test UI headless in `tests/ScanFolderToFile.App.Tests` per la finestra principale e le finestre dedicate del flusso macOS

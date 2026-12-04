@@ -20,6 +20,7 @@ public sealed class AppPathsAndHistoryTests
         Directory.Exists(outputDirectory).Should().BeTrue();
         Directory.Exists(paths.GetZipFolder(outputDirectory)).Should().BeTrue();
         File.Exists(paths.GetHistoryFilePath(outputDirectory)).Should().BeFalse();
+        paths.GetSettingsFilePath().Should().Be(Path.Combine(outputDirectory, AppStrings.Files.SettingsFileName));
     }
 
     [Fact]

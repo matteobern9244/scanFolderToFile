@@ -246,6 +246,11 @@ public sealed class MainWindowParityTests : IDisposable
             return path;
         }
 
+        public string GetSettingsFilePath()
+        {
+            return Path.Combine(GetDefaultOutputFolder(), AppStrings.Files.SettingsFileName);
+        }
+
         public string GetZipFolder(string outputFolder)
         {
             var path = Path.Combine(outputFolder, AppStrings.Files.ZipDirectoryName);

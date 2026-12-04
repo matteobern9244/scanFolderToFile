@@ -18,14 +18,6 @@ Nothing pending.
 
 ## Open
 
-## BKLG-010 — Dark theme by default, with a switch to the light theme
-- **Status**: open
-- **Priority**: medium
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: [spec.md](features/dark-theme/spec.md)
-- **Summary**: The app must open dark and let the user switch to light. Today every window forces `RequestedThemeVariant="Light"` and `App.axaml` holds fixed light brushes: move the palette into theme dictionaries, default Dark, add a menu switch and persist the choice.
-
 ## BKLG-008 — Clipped labels and squashed text in the macOS windows
 - **Status**: in-progress — fixed in the working tree 2026-11-12 (button text wraps, main actions on a 3×3 grid, auto label/browse columns, `FilterWindow` sized to content); verified by screenshots of main, Filtri, Storico, Copia/Sposta, editor; Duplicati and Anteprima di stampa not opened (need a scan); not committed
 - **Priority**: medium

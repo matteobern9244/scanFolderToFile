@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-010 — Dark theme by default, with a switch to the light theme
+- **Status**: done — 2026-12-04
+- **Priority**: medium
+- **Added**: 2026-11-12
+- **Doc**: [spec.md](features/dark-theme/spec.md)
+- **Resolution**: Moved the `App.axaml` brush palette into `ResourceDictionary.ThemeDictionaries` (`Dark` + `Light`) with `RequestedThemeVariant="Dark"` as default and removed the fixed `RequestedThemeVariant="Light"` attribute from all 7 windows. Added `AppTheme`, `AppSettings`, `IAppPaths.GetSettingsFilePath()`, `IThemePreferenceStore` / `JsonThemePreferenceStore` (persisting `AppSettings.json` next to `History` under the default output folder, with fallback to `Dark` when missing, unreadable, or corrupt), `AppThemeService` outside window code-behind, and a checkable `Altro` › `Tema chiaro` item in `MainWindow`'s native menu. Added `ThemePreferenceStoreTests` (Core) and `ThemeServiceTests` (App), achieving 100% line and branch coverage on the new code. Verified with `dotnet build`, `dotnet test` (121/121), `dotnet format --verify-no-changes`, and `./start_scanfolder.command --publish` (`dist/ScanFolderToFile.app` generated; live visual contrast check of all 7 windows in Dark/Light left to manual inspection).
+
 ## BKLG-009 — macOS app menu shows "Avalonia Application" and "About Avalonia"
 - **Status**: done — 2026-12-04
 - **Priority**: low

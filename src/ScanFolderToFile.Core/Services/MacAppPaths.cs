@@ -28,6 +28,11 @@ public sealed class MacAppPaths : IAppPaths
         return Path.Combine(historyFolder, AppStrings.Files.HistoryFileName);
     }
 
+    public string GetSettingsFilePath()
+    {
+        return Path.Combine(GetDefaultOutputFolder(), AppStrings.Files.SettingsFileName);
+    }
+
     private static string EnsureDirectory(string path)
     {
         Directory.CreateDirectory(path);

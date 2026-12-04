@@ -49,13 +49,14 @@ La nuova base moderna include:
   - `~/Documents/CONTENT`
   - `~/Documents/CONTENT/ZipFiles`
   - `~/Documents/CONTENT/History/HistoryFileCreated.json`
+  - `~/Documents/CONTENT/AppSettings.json` (preferenza tema Dark/Light)
 - centralizzazione delle stringhe di produzione in:
   - `src/ScanFolderToFile.Core/Constants/AppStrings.cs`
 - manifest degli asset legacy riusabili in:
   - `src/ScanFolderToFile.Core/Constants/AppAssets.cs`
 - costanti di build e quality gate in:
   - `src/ScanFolderToFile.Core/Constants/AppBuild.cs`
-- applicazione Avalonia 12 lanciabile con rendering software stabile su macOS
+- applicazione Avalonia 12 lanciabile con rendering software stabile su macOS, tema scuro predefinito e switch a tema chiaro dal menu `Altro` › `Tema chiaro` (preferenza persistita in `AppSettings.json`)
 - icona dell'app nel Dock impostata all'avvio (`MacDockIconService`) e icona `.icns` del bundle generata dall'icona legacy
 - date nel formato `dd/MM/yyyy` (inserimento e riepilogo dei filtri, storico con `dd/MM/yyyy HH:mm:ss`)
 - rifinitura UI condivisa con stili centralizzati: i testi dei pulsanti vanno a capo invece di essere tagliati, le colonne delle etichette si adattano al contenuto

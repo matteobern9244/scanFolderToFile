@@ -6,7 +6,6 @@
     MinWidth="560"
     CanResize="False"
     SizeToContent="Height"
-    RequestedThemeVariant="Light"
     Icon="/Assets/Deleket-Sleek-Xp-Basic-Files.ico">
   <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="16">
     <TextBlock x:Name="FilterWindowModeLabelTextBlock" Grid.Row="0" Classes="section-title" />

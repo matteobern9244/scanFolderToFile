@@ -6,7 +6,6 @@
     Height="820"
     MinWidth="1024"
     MinHeight="760"
-    RequestedThemeVariant="Light"
     Icon="/Assets/Deleket-Sleek-Xp-Basic-Files.ico">
   <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
     <Grid Margin="24" RowDefinitions="Auto,Auto,*" RowSpacing="18">

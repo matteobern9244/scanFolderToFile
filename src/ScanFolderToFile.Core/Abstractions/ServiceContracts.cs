@@ -9,6 +9,8 @@ public interface IAppPaths
     string GetZipFolder(string outputFolder);
 
     string GetHistoryFilePath(string outputFolder);
+
+    string GetSettingsFilePath();
 }
 
 public interface IClock
@@ -33,6 +35,13 @@ public interface IHistoryStore
     Task<IReadOnlyList<HistoryEntry>> ReadAsync(string historyFilePath, CancellationToken cancellationToken = default);
 
     Task AppendAsync(string historyFilePath, HistoryEntry entry, CancellationToken cancellationToken = default);
+}
+
+public interface IThemePreferenceStore
+{
+    AppTheme Load(string settingsFilePath);
+
+    void Save(string settingsFilePath, AppTheme theme);
 }
 
 public interface IArchiveService

@@ -1,26 +1,53 @@
 <Application
     x:Class="ScanFolderToFile.App.App"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedThemeVariant="Dark">
   <Application.Resources>
-    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F1EA" />
-    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFDF8" />
-    <SolidColorBrush x:Key="CardBorderBrush" Color="#D7CFBE" />
-    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#F7F3EA" />
-    <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#E7E0D0" />
-    <SolidColorBrush x:Key="HeroBackgroundBrush" Color="#173F35" />
-    <SolidColorBrush x:Key="HeroForegroundBrush" Color="#F8F6F1" />
-    <SolidColorBrush x:Key="HeroMutedForegroundBrush" Color="#D7E7DC" />
-    <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#D98E04" />
-    <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="#FFF9EE" />
-    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#173F35" />
-    <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="#F8F6F1" />
-    <SolidColorBrush x:Key="TertiaryBackgroundBrush" Color="#B8B1A3" />
-    <SolidColorBrush x:Key="TertiaryForegroundBrush" Color="#2F2B24" />
-    <SolidColorBrush x:Key="HeadingForegroundBrush" Color="#173F35" />
-    <SolidColorBrush x:Key="BodyForegroundBrush" Color="#4F5A57" />
-    <SolidColorBrush x:Key="MutedForegroundBrush" Color="#7A7469" />
-    <SolidColorBrush x:Key="FooterForegroundBrush" Color="#5F5B52" />
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F1EA" />
+          <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFDF8" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#D7CFBE" />
+          <SolidColorBrush x:Key="InputBackgroundBrush" Color="#F7F3EA" />
+          <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#E7E0D0" />
+          <SolidColorBrush x:Key="HeroBackgroundBrush" Color="#173F35" />
+          <SolidColorBrush x:Key="HeroForegroundBrush" Color="#F8F6F1" />
+          <SolidColorBrush x:Key="HeroMutedForegroundBrush" Color="#D7E7DC" />
+          <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#D98E04" />
+          <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="#FFF9EE" />
+          <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#173F35" />
+          <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="#F8F6F1" />
+          <SolidColorBrush x:Key="TertiaryBackgroundBrush" Color="#B8B1A3" />
+          <SolidColorBrush x:Key="TertiaryForegroundBrush" Color="#2F2B24" />
+          <SolidColorBrush x:Key="HeadingForegroundBrush" Color="#173F35" />
+          <SolidColorBrush x:Key="BodyForegroundBrush" Color="#4F5A57" />
+          <SolidColorBrush x:Key="MutedForegroundBrush" Color="#7A7469" />
+          <SolidColorBrush x:Key="FooterForegroundBrush" Color="#5F5B52" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#141917" />
+          <SolidColorBrush x:Key="CardBackgroundBrush" Color="#1D2421" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#323D38" />
+          <SolidColorBrush x:Key="InputBackgroundBrush" Color="#161C19" />
+          <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#19201D" />
+          <SolidColorBrush x:Key="HeroBackgroundBrush" Color="#173F35" />
+          <SolidColorBrush x:Key="HeroForegroundBrush" Color="#F8F6F1" />
+          <SolidColorBrush x:Key="HeroMutedForegroundBrush" Color="#D7E7DC" />
+          <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#E09A14" />
+          <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="#18130B" />
+          <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#245A4C" />
+          <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="#F4F7F5" />
+          <SolidColorBrush x:Key="TertiaryBackgroundBrush" Color="#36413C" />
+          <SolidColorBrush x:Key="TertiaryForegroundBrush" Color="#E8ECEA" />
+          <SolidColorBrush x:Key="HeadingForegroundBrush" Color="#E6EFEA" />
+          <SolidColorBrush x:Key="BodyForegroundBrush" Color="#C3CFC9" />
+          <SolidColorBrush x:Key="MutedForegroundBrush" Color="#95A39C" />
+          <SolidColorBrush x:Key="FooterForegroundBrush" Color="#B5C2BC" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
   </Application.Resources>
   <Application.Styles>
     <FluentTheme />

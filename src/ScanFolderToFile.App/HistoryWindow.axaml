@@ -6,7 +6,6 @@
     Height="520"
     MinWidth="760"
     MinHeight="520"
-    RequestedThemeVariant="Light"
     Icon="/Assets/Deleket-Sleek-Xp-Basic-Files.ico">
   <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="14">
     <Border Grid.Row="0" Padding="14,12" Classes="card" CornerRadius="14">

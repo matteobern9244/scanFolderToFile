@@ -10,6 +10,7 @@ public static class AppStrings
         public const string ZipDirectoryName = "ZipFiles";
         public const string NoExtensionDirectoryName = "no_extension";
         public const string HistoryFileName = "HistoryFileCreated.json";
+        public const string SettingsFileName = "AppSettings.json";
         public const string OutputTextFileName = "CONTENUTO.txt";
         public const string OutputMarkdownFileName = "CONTENUTO.md";
         public const string OutputPdfFileName = "CONTENUTO.pdf";
@@ -26,6 +27,7 @@ public static class AppStrings
         public const string HistoryEntryFileNameProperty = "Nome File";
         public const string HistoryEntryExtensionProperty = "Estensione File";
         public const string HistoryEntryCreatedAtProperty = "Data Creazione";
+        public const string ThemePreferenceProperty = "theme";
     }
 
     public static class Messages
@@ -325,6 +327,7 @@ public static class AppStrings
         public const string MenuReorder = "Riordinamento files in cartelle per tipo";
         public const string MenuEditor = "Editor interno";
         public const string MenuPrint = "Stampa";
+        public const string MenuLightTheme = "Tema chiaro";
 
         public const string UtilitiesWindowTitle = "Copia / Sposta Files";
         public const string UtilitiesModeLabel = "Scegli l'operazione da eseguire";

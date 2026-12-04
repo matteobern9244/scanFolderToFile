@@ -8,6 +8,12 @@ internal static class AppServiceFactory
     public static DefaultAppServices Create()
     {
         var appPaths = new MacAppPaths();
+        var themeService = new AppThemeService(appPaths, new JsonThemePreferenceStore());
+        return Create(appPaths, themeService);
+    }
+
+    public static DefaultAppServices Create(IAppPaths appPaths, IThemeService themeService)
+    {
         var historyStore = new JsonHistoryStore();
         var externalLauncher = new MacExternalLauncher();
         var fileOperationsService = new FileOperationsService();
@@ -38,7 +44,8 @@ internal static class AppServiceFactory
             printService,
             richTextEditorService,
             printWorkflowService,
-            editorWindowLauncher);
+            editorWindowLauncher,
+            themeService);
     }
 }
 
@@ -51,4 +58,5 @@ internal sealed record DefaultAppServices(
     IPrintService PrintService,
     IRichTextEditorService RichTextEditorService,
     IPrintWorkflowService PrintWorkflowService,
-    IEditorWindowLauncher EditorWindowLauncher);
+    IEditorWindowLauncher EditorWindowLauncher,
+    IThemeService ThemeService);

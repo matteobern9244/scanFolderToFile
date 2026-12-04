@@ -20,6 +20,7 @@ public sealed partial class MainWindow : Window
     private readonly IRichTextEditorService _richTextEditorService;
     private readonly IPrintWorkflowService _printWorkflowService;
     private readonly IEditorWindowLauncher _editorWindowLauncher;
+    private readonly IThemeService _themeService;
     private readonly MainWindowUiState _uiState;
     private readonly IReadOnlyList<OutputFormatChoice> _formatChoices;
     private readonly TextBox _sourceFolderTextBox;
@@ -54,6 +55,7 @@ public sealed partial class MainWindow : Window
     private readonly NativeMenuItem _menuReorderItem;
     private readonly NativeMenuItem _menuEditorItem;
     private readonly NativeMenuItem _menuPrintItem;
+    private readonly NativeMenuItem _menuLightThemeItem;
     private bool _isBusy;
 
     public MainWindow()
@@ -100,7 +102,8 @@ public sealed partial class MainWindow : Window
         IPrintService printService,
         IRichTextEditorService richTextEditorService,
         IPrintWorkflowService printWorkflowService,
-        IEditorWindowLauncher editorWindowLauncher)
+        IEditorWindowLauncher editorWindowLauncher,
+        IThemeService? themeService = null)
         : this(
             new DefaultAppServices(
                 scanService,
@@ -111,11 +114,12 @@ public sealed partial class MainWindow : Window
                 printService,
                 richTextEditorService,
                 printWorkflowService,
-                editorWindowLauncher))
+                editorWindowLauncher,
+                themeService ?? new AppThemeService(appPaths, new JsonThemePreferenceStore())))
     {
     }
 
-    private MainWindow(DefaultAppServices services)
+    internal MainWindow(DefaultAppServices services)
     {
         _scanService = services.ScanService;
         _appPaths = services.AppPaths;
@@ -126,6 +130,7 @@ public sealed partial class MainWindow : Window
         _richTextEditorService = services.RichTextEditorService;
         _printWorkflowService = services.PrintWorkflowService;
         _editorWindowLauncher = services.EditorWindowLauncher;
+        _themeService = services.ThemeService;
         _uiState = new MainWindowUiState();
 
         AvaloniaXamlLoader.Load(this);
@@ -164,6 +169,13 @@ public sealed partial class MainWindow : Window
         _menuReorderItem = CreateMenuItem(AppStrings.Ui.MenuReorder, (_, _) => _ = OpenUtilitiesWindowAsync(UtilityOperationMode.Reorder));
         _menuEditorItem = CreateMenuItem(AppStrings.Ui.MenuEditor, (_, _) => _ = OpenEditorWindowAsync());
         _menuPrintItem = CreateMenuItem(AppStrings.Ui.MenuPrint, (_, _) => _ = OpenPrintPreviewWindowAsync());
+        _menuLightThemeItem = new NativeMenuItem
+        {
+            Header = AppStrings.Ui.MenuLightTheme,
+            ToggleType = MenuItemToggleType.CheckBox,
+            IsChecked = _themeService.CurrentTheme == AppTheme.Light,
+        };
+        _menuLightThemeItem.Click += HandleToggleLightThemeClick;
 
         Title = AppStrings.Ui.WindowTitle;
         InitializeText();
@@ -275,6 +287,8 @@ public sealed partial class MainWindow : Window
                     _menuCopyMoveItem,
                     _menuReorderItem,
                     _menuEditorItem,
+                    new NativeMenuItemSeparator(),
+                    _menuLightThemeItem,
                 },
             },
         };
@@ -709,6 +723,12 @@ public sealed partial class MainWindow : Window
             : null;
     }
 
+    private void HandleToggleLightThemeClick(object? sender, EventArgs e)
+    {
+        var updatedTheme = _themeService.ToggleTheme();
+        _menuLightThemeItem.IsChecked = updatedTheme == AppTheme.Light;
+    }
+
     private NativeMenuItem CreateMenuItem(string header, EventHandler onClick)
     {
         var menuItem = new NativeMenuItem
@@ -774,6 +794,7 @@ public sealed partial class MainWindow : Window
         IEditorWindowLauncher editorWindowLauncher = autoOpenEditor
             ? new DefaultEditorWindowLauncher(richTextEditorService)
             : new PassiveEditorWindowLauncher();
+        var themeService = new AppThemeService(appPaths, new JsonThemePreferenceStore());
         return new DefaultAppServices(
             scanService,
             appPaths,
@@ -783,7 +804,8 @@ public sealed partial class MainWindow : Window
             printService,
             richTextEditorService,
             printWorkflowService,
-            editorWindowLauncher);
+            editorWindowLauncher,
+            themeService);
     }
 
     private sealed record OutputFormatChoice(OutputFormat Value, string Label)

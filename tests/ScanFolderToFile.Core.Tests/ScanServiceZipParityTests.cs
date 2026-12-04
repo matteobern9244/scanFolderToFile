@@ -117,6 +117,11 @@ public sealed class ScanServiceZipParityTests
         {
             return Path.Combine(outputFolder, "history.json");
         }
+
+        public string GetSettingsFilePath()
+        {
+            return Path.Combine(GetDefaultOutputFolder(), "settings.json");
+        }
     }
 
     private sealed class RecordingFileCollector : IFileCollector

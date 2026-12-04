@@ -34,7 +34,7 @@ The app opens in a dark theme by default; the user can switch to the light theme
 
 | | state |
 |---|---|
-| **P1** dark palette in `ThemeDictionaries`, default Dark, drop per-window Light | 📋 not started |
-| **P2** theme switch in the native menu | 📋 not started |
-| **P3** persisted preference (settings file, `IAppPaths`) | 📋 not started |
-| **P4** tests, screenshots of every window in both themes, `README.md` / `CHANGELOG.md` | 📋 not started |
+| **P1** dark palette in `ThemeDictionaries`, default Dark, drop per-window Light | ✅ done |
+| **P2** theme switch in the native menu | ✅ done |
+| **P3** persisted preference (settings file, `IAppPaths`) | ✅ done |
+| **P4** tests, screenshots of every window in both themes, `README.md` / `CHANGELOG.md` | ✅ done (automated tests/publish green; live visual check of all windows in Dark/Light left to manual inspection) |

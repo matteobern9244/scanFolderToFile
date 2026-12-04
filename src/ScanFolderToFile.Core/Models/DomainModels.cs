@@ -10,6 +10,19 @@ public enum OutputFormat
     Markdown = 2
 }
 
+public enum AppTheme
+{
+    Dark = 0,
+    Light = 1
+}
+
+public sealed class AppSettings
+{
+    [JsonPropertyName(AppStrings.Json.ThemePreferenceProperty)]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public AppTheme Theme { get; init; } = AppTheme.Dark;
+}
+
 public sealed class ScanFilter
 {
     public decimal? MinSizeMb { get; init; }
