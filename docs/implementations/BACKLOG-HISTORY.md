@@ -2,6 +2,13 @@
 
 Closed and obsolete entries, newest first.
 
+## BKLG-003 — macOS-safe file enumeration (inaccessible folders, `.DS_Store`)
+- **Status**: done — 2026-12-04
+- **Priority**: high
+- **Added**: 2026-11-12
+- **Doc**: —
+- **Resolution**: Implemented in commit `6ee71eb` via shared `SourceFileEnumeration` (`EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = 0 }`, excluding both `desktop.ini` and `.DS_Store` through `AppStrings.Filters.ExcludedFileNames`) and `UnauthorizedAccessException` handling in `FileOperationsService.DeleteEmptyDirectories`; subsequently adopted by `ZipArchiveService` in `14b4d8f` (`BKLG-004`), so all recursive enumeration points in `src/` share the same behavior. Final verification on `net11.0`: full modern test suite green (121/121: Core 68/68, App 53/53, including locked-directory and `.DS_Store` tests) and empirical check on macOS against a real TCC-protected folder (`~/Library/Mail`, returning `Operation not permitted` / `EPERM`): `FileCollector.CollectAsync` on the TCC folder returns 0 items without throwing, and recursive enumeration with `SourceFileEnumeration` options on `~/Library` skips TCC-protected subfolders cleanly.
+
 ## BKLG-007 — App restore fails: vulnerable `Tmds.DBus.Protocol` 0.21.2 (NU1903)
 - **Status**: done — 2026-12-04
 - **Priority**: high

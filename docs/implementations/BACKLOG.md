@@ -26,14 +26,6 @@ Nothing pending.
 - **Doc**: —
 - **Summary**: `MainWindow.axaml` packs the action buttons into 4 and 5 equal columns of a ~540 px card, so labels read "Storico Fi", "Altre oper", "Apri cartella fi"; the 132 px browse buttons cut "Seleziona cartella..."; the 124 px label column cuts "Cartella da scansionare" (same in `UtilitiesWindow`: "Cartella di destinazi"). `FilterWindow.axaml` is fixed at 560×420 and its status line is cut in half. Fix with content-sized layouts (wrapping rows, auto label columns, `SizeToContent`) and check every window by screenshot.
 
-## BKLG-003 — macOS-safe file enumeration (inaccessible folders, `.DS_Store`)
-- **Status**: in-progress — fixed in the working tree 2026-11-16 (shared EnumerationOptions with IgnoreInaccessible, `.DS_Store` excluded, Core tests green); committed, not tried on a real TCC-protected folder in the app
-- **Priority**: high
-- **Added**: 2026-11-12
-- **Manual**: no
-- **Doc**: —
-- **Summary**: `FileCollector` and `FileOperationsService.EnumerateSourceFiles` use `Directory.EnumerateFiles(..., SearchOption.AllDirectories)`, so one folder protected by macOS privacy (TCC) aborts the whole scan, and `.DS_Store` is collected/moved while only `desktop.ini` is excluded. Fix: shared `EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true }`, exclude `.DS_Store` via `AppStrings.Filters`, tests in `Core.Tests`.
-
 ## BKLG-001 — Reproducible toolchain: .NET SDK, macOS pack and modern CI
 - **Status**: in-progress — P1–P3 done locally: SDK in `./.dotnet`, locked restore re-downloads the macOS pack from an empty cache, `./start_scanfolder.command --publish` green; P4 parked: CI switched off by the user on 2026-11-12 (legacy workflow disabled on GitHub, `modern-ci.yml` manual only), so the remote check waits for a manual run
 - **Priority**: high
